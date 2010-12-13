@@ -10,14 +10,14 @@
 // <-- ENGLISH IMPOSED -->
 
 //
-// assert_close --
+// condnb_close --
 //   Returns 1 if the two real matrices computed and expected are close,
 //   i.e. if the relative distance between computed and expected is lesser than epsilon.
 // Arguments
 //   computed, expected : the two matrices to compare
 //   epsilon : a small number
 //
-function flag = MY_assert_close ( computed, expected, epsilon )
+function flag = MY_condnb_close ( computed, expected, epsilon )
   if (expected==0.0) then
     shift = norm(computed-expected);
   else
@@ -31,7 +31,7 @@ function flag = MY_assert_close ( computed, expected, epsilon )
   if flag <> 1 then pause,end
 endfunction
 
-function flag = MY_assert_equal ( computed , expected )
+function flag = MY_condnb_equal ( computed , expected )
   if computed==expected then
     flag = 1;
   else
@@ -40,16 +40,16 @@ function flag = MY_assert_equal ( computed , expected )
   if flag <> 1 then pause,end
 endfunction
 
-[c,y] = assert_sincond ( 1 );
-MY_assert_close ( y , 8.4147098481D-01 , 1.e-8 );
-MY_assert_close ( c , 6.4209261593D-01 , 1.e-8 );
+[c,y] = condnb_sincond ( 1 );
+MY_condnb_close ( y , 8.4147098481D-01 , 1.e-8 );
+MY_condnb_close ( c , 6.4209261593D-01 , 1.e-8 );
 //
-[c,y] = assert_sincond ( %pi );
-MY_assert_close ( y , 7.81793661990754354001e-17 , 1 );
-MY_assert_close ( c , 2.5653050788D+16 , 1.e-8 );
+[c,y] = condnb_sincond ( %pi );
+MY_condnb_close ( y , 7.81793661990754354001e-17 , 1 );
+MY_condnb_close ( c , 2.5653050788D+16 , 1.e-8 );
 //
-[c,y] = assert_sincond ( 0 );
-MY_assert_equal ( y , 0 );
-MY_assert_equal ( c , 1 );
+[c,y] = condnb_sincond ( 0 );
+MY_condnb_equal ( y , 0 );
+MY_condnb_equal ( c , 1 );
 //
 

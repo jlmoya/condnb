@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_coscond ( x )
+function [c,y] = condnb_coscond ( x )
   // Computes the condition number of the cos function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_coscond ( x )
+  //   [c,y] = condnb_coscond ( x )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -32,10 +32,10 @@ function [c,y] = assert_coscond ( x )
   //</latex>
   // 
   // Examples
-  //  [c,y] = assert_coscond ( 1 ) // ~1
-  //  [c,y] = assert_coscond ( %pi/2 ) // ~10^16
+  //  [c,y] = condnb_coscond ( 1 ) // ~1
+  //  [c,y] = condnb_coscond ( %pi/2 ) // ~10^16
   //
-  //  assert_plotcond ( "cos" , linspace(-4,4,1000) );
+  //  condnb_plotcond ( "cos" , linspace(-4,4,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
@@ -43,7 +43,7 @@ function [c,y] = assert_coscond ( x )
   
   [lhs,rhs]=argn()
   if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_coscond",rhs,1);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_coscond",rhs,1);
     error(errmsg)
   end
   //

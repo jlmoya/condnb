@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_sqrtcond ( x )
+function [c,y] = condnb_sqrtcond ( x )
   // Computes the condition number of the square root function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_sqrtcond ( x )
+  //   [c,y] = condnb_sqrtcond ( x )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -28,7 +28,7 @@ function [c,y] = assert_sqrtcond ( x )
   //</latex>
   // 
   // Examples
-  //  [c,y] = assert_sqrtcond ( 2 )
+  //  [c,y] = condnb_sqrtcond ( 2 )
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
@@ -36,7 +36,7 @@ function [c,y] = assert_sqrtcond ( x )
   
   [lhs,rhs]=argn()
   if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_sqrtcond",rhs,1);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_sqrtcond",rhs,1);
     error(errmsg)
   end
   //

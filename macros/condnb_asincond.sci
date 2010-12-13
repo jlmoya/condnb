@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_asincond ( x )
+function [c,y] = condnb_asincond ( x )
   // Computes the condition number of the asin function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_asincond ( x )
+  //   [c,y] = condnb_asincond ( x )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -32,17 +32,17 @@ function [c,y] = assert_asincond ( x )
   //</latex>
   // 
   // Examples
-  //  [c,y] = assert_asincond ( 0 )         // 1
-  //  [c,y] = assert_asincond ( 0.5 )       // c~1
-  //  [c,y] = assert_asincond ( 1-%eps/2 )  // c~10^7
-  //  [c,y] = assert_asincond ( -1+%eps/2 ) // c~10^7
-  //  [c,y] = assert_asincond ( 1 )         // %inf
-  //  [c,y] = assert_asincond ( -1 )        // %inf
+  //  [c,y] = condnb_asincond ( 0 )         // 1
+  //  [c,y] = condnb_asincond ( 0.5 )       // c~1
+  //  [c,y] = condnb_asincond ( 1-%eps/2 )  // c~10^7
+  //  [c,y] = condnb_asincond ( -1+%eps/2 ) // c~10^7
+  //  [c,y] = condnb_asincond ( 1 )         // %inf
+  //  [c,y] = condnb_asincond ( -1 )        // %inf
   //
   //  // Vectorized call
-  //  assert_asincond ( [0 0.1 0.2 0.5] )
+  //  condnb_asincond ( [0 0.1 0.2 0.5] )
   //
-  //  assert_plotcond ( "asin" , linspace(-1,1,1000) );
+  //  condnb_plotcond ( "asin" , linspace(-1,1,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
@@ -50,7 +50,7 @@ function [c,y] = assert_asincond ( x )
   
   [lhs,rhs]=argn()
   if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_asincond",rhs,1);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_asincond",rhs,1);
     error(errmsg)
   end
   //

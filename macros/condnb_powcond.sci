@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_powcond ( x , a )
+function [c,y] = condnb_powcond ( x , a )
   // Computes the condition number of the pow function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_powcond ( x , a )
+  //   [c,y] = condnb_powcond ( x , a )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -30,15 +30,15 @@ function [c,y] = assert_powcond ( x , a )
   // 
   // Examples
   //  // Good condition
-  //  [c,y] = assert_powcond ( 2 , 5 )
+  //  [c,y] = condnb_powcond ( 2 , 5 )
   //
   //  // Extremelly bad condition
-  //  [c,y] = assert_powcond ( 1.000000000000001 , 1.e15 )
+  //  [c,y] = condnb_powcond ( 1.000000000000001 , 1.e15 )
   //  expected = 2.718281828459043876 // With Mathematica
   //
   //  // Another one : http://bugzilla.scilab.org/show_bug.cgi?id=4048
   //  y = 0.9999999999999999^-18014398509482000
-  //  [c,y] = assert_powcond ( 0.9999999999999999 , -18014398509482000 )
+  //  [c,y] = condnb_powcond ( 0.9999999999999999 , -18014398509482000 )
   //  expected = 6.05836432903779269 // With XCAS
   //
   // Authors
@@ -47,7 +47,7 @@ function [c,y] = assert_powcond ( x , a )
   
   [lhs,rhs]=argn()
   if ( rhs<>2 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_powcond",rhs,2);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_powcond",rhs,2);
     error(errmsg)
   end
   //

@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_erfinvcond ( x )
+function [c,y] = condnb_erfinvcond ( x )
   // Computes the condition number of the erfinv function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_erfinvcond ( x )
+  //   [c,y] = condnb_erfinvcond ( x )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -40,11 +40,11 @@ function [c,y] = assert_erfinvcond ( x )
   //</latex>
   // 
   // Examples
-  //  [c,y] = assert_erfinvcond ( 0 ) // 1
-  //  [c,y] = assert_erfinvcond ( 0.5 )
-  //  [c,y] = assert_erfinvcond ( 1.e2 )
+  //  [c,y] = condnb_erfinvcond ( 0 ) // 1
+  //  [c,y] = condnb_erfinvcond ( 0.5 )
+  //  [c,y] = condnb_erfinvcond ( 1.e2 )
   //
-  //  assert_plotcond ( "erfinv" , linspace(-1,1,1000) );
+  //  condnb_plotcond ( "erfinv" , linspace(-1,1,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
@@ -52,7 +52,7 @@ function [c,y] = assert_erfinvcond ( x )
   
   [lhs,rhs]=argn()
   if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_erfinvcond",rhs,1);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_erfinvcond",rhs,1);
     error(errmsg)
   end
   //

@@ -6,13 +6,13 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [ c , y ] = assert_condnum ( varargin )
+function [ c , y ] = condnb_condnum ( varargin )
   // Computes the empirical condition number of the function f at point x.
   //
   // Calling Sequence
-  //   [ c , y ] = assert_condnum ( f , x )
-  //   [ c , y ] = assert_condnum ( f , x , order )
-  //   [ c , y ] = assert_condnum ( f , x , order , h )
+  //   [ c , y ] = condnb_condnum ( f , x )
+  //   [ c , y ] = condnb_condnum ( f , x , order )
+  //   [ c , y ] = condnb_condnum ( f , x , order , h )
   //
   // Parameters
   //   f : a function with header y = f(x)
@@ -34,13 +34,13 @@ function [ c , y ] = assert_condnum ( varargin )
   //     y = sin(x)
   //     c = abs(x.*cos(x)) ./ abs(y)
   //   endfunction
-  //   [ c , y ] = assert_condnum ( sin , 1.e-100 )         // c~1
-  //   [ c , y ] = assert_condnum ( sin , 0 )               // c = nan
-  //   [ c , y ] = assert_condnum ( sin , 3.14159 )         // c ~10^6
-  //   [ c , y ] = assert_condnum ( sin , 3.141592653 )     // c ~10^9
-  //   [ c , y ] = assert_condnum ( sin , 3.1415926535898 ) // c ~10^14
-  //   [ c , y ] = assert_condnum ( sin , %pi )             // c ~10^16
-  //   [ c , y ] = assert_condnum ( sin , 1.000000357564167061e5 ) // c ~10^16
+  //   [ c , y ] = condnb_condnum ( sin , 1.e-100 )         // c~1
+  //   [ c , y ] = condnb_condnum ( sin , 0 )               // c = nan
+  //   [ c , y ] = condnb_condnum ( sin , 3.14159 )         // c ~10^6
+  //   [ c , y ] = condnb_condnum ( sin , 3.141592653 )     // c ~10^9
+  //   [ c , y ] = condnb_condnum ( sin , 3.1415926535898 ) // c ~10^14
+  //   [ c , y ] = condnb_condnum ( sin , %pi )             // c ~10^16
+  //   [ c , y ] = condnb_condnum ( sin , 1.000000357564167061e5 ) // c ~10^16
   //
   //   // An ill-conditionned case for the sum.
   //   function [c,y] = sumcond(x)
@@ -52,7 +52,7 @@ function [ c , y ] = assert_condnum ( varargin )
   //   x = [-xl xl+0.1];
   //   yExpected = 1.5
   //   cExpected = sumcond(x) // c~10^15
-  //   [ c , y ] = assert_condnum ( sum , x )
+  //   [ c , y ] = condnb_condnum ( sum , x )
   //
   //   // Check various orders for the sqrt function.
   //   function [c,y] = sqrtcond(x)
@@ -61,38 +61,38 @@ function [ c , y ] = assert_condnum ( varargin )
   //     c = 1/2
   //   endfunction
   //   // The condition number is 0.5.
-  //   cc = assert_condnum ( sqrt , 1 , 1 )
-  //   cc = assert_condnum ( sqrt , 1 , 2 )
-  //   cc = assert_condnum ( sqrt , 1 , 4 )
-  //   cc = assert_condnum ( sqrt , 1 , 6 )
+  //   cc = condnb_condnum ( sqrt , 1 , 1 )
+  //   cc = condnb_condnum ( sqrt , 1 , 2 )
+  //   cc = condnb_condnum ( sqrt , 1 , 4 )
+  //   cc = condnb_condnum ( sqrt , 1 , 6 )
   //   // Make a loop
   //   x = 1.;
   //   order = [1 2 4 6];
   //   for k = 1:4
-  //     cc = assert_condnum ( sqrt , x , order(k) );
+  //     cc = condnb_condnum ( sqrt , x , order(k) );
   //     ce = sqrtcond ( x );
-  //     d = assert_computedigits(cc,ce);
+  //     d = condnb_computedigits(cc,ce);
   //     disp([order(k) cc ce d])
   //   end
   //
   // // Use default order, but configure h
-  // [cc,yc] = assert_condnum ( sqrt , 1 , [] , 1.e-8 )
+  // [cc,yc] = condnb_condnum ( sqrt , 1 , [] , 1.e-8 )
   // // Use default order and h
-  // [cc,yc] = assert_condnum ( sqrt , 1 , [] , [] )
+  // [cc,yc] = condnb_condnum ( sqrt , 1 , [] , [] )
   // // Set order, use default h
-  // [cc,yc] = assert_condnum ( sqrt , 1 , 4 , [] );
+  // [cc,yc] = condnb_condnum ( sqrt , 1 , 4 , [] );
   //
   // Authors
   //   Michael Baudin, Digiteo, 2010
   //
   [lhs,rhs]=argn()
   if ( and ( rhs <> [2 3 4] ) ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected number of input arguments : %d provided while %d to %d are expected.") , "assert_condnum" , rhs , 2 , 4 )
+    errmsg = sprintf ( gettext ( "%s: Unexpected number of input arguments : %d provided while %d to %d are expected.") , "condnb_condnum" , rhs , 2 , 4 )
     error(errmsg)
   end
   //
   // Get arguments
-  __assert_condnum_f = varargin ( 1 )
+  __condnb_condnum_f = varargin ( 1 )
   x = varargin ( 2 )
   //
   order = argindefault ( rhs , varargin , 3 , 2 )
@@ -100,38 +100,38 @@ function [ c , y ] = assert_condnum ( varargin )
   hflag = ( h <> [] )
   //
   // Check types of variables
-  if ( and ( typeof(__assert_condnum_f) <> [ "function" "fptr" "list" ] ) ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "assert_condnum" , 1 , "f" , typeof(__assert_condnum_f) , "function" )
+  if ( and ( typeof(__condnb_condnum_f) <> [ "function" "fptr" "list" ] ) ) then
+    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "condnb_condnum" , 1 , "f" , typeof(__condnb_condnum_f) , "function" )
     error(errmsg)
   end
   if ( typeof(x) <> "constant" ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "assert_condnum" , 2 , "x" , typeof(x) , "constant" )
+    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "condnb_condnum" , 2 , "x" , typeof(x) , "constant" )
     error(errmsg)
   end
   if ( typeof(order) <> "constant" ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "assert_condnum" , 3 , "order" , typeof(order) , "constant" )
+    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "condnb_condnum" , 3 , "order" , typeof(order) , "constant" )
     error(errmsg)
   end
   if ( hflag ) then
   if ( typeof(h) <> "constant" ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "assert_condnum" , 4 , "h" , typeof(h) , "constant" )
+    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "condnb_condnum" , 4 , "h" , typeof(h) , "constant" )
     error(errmsg)
   end
   end
   //
   // Check size of variables
   if ( size(x,"r") <> 1 & size(x,"c")  <> 1 ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected size of input argument #%d : variable %s has size [%d,%d] while a vector is expected.") , "assert_condnum" , 2 , "x" , size(x,"r") , size(x,"c") )
+    errmsg = sprintf ( gettext ( "%s: Unexpected size of input argument #%d : variable %s has size [%d,%d] while a vector is expected.") , "condnb_condnum" , 2 , "x" , size(x,"r") , size(x,"c") )
     error(errmsg)
   end
   if ( size ( order , "*" )  <> 1 ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected size of input argument #%d : variable %s has size %d while %d is expected.") , "assert_condnum" , 3 , "order" , size(order,"*") , 1 )
+    errmsg = sprintf ( gettext ( "%s: Unexpected size of input argument #%d : variable %s has size %d while %d is expected.") , "condnb_condnum" , 3 , "order" , size(order,"*") , 1 )
     error(errmsg)
   end
   //
   // Check content of variables
   if ( and ( order <> [1 2 4 6] ) ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected content %s of input argument #%d: %s.") , "assert_condnum" , string(order) , 3 , "order" )
+    errmsg = sprintf ( gettext ( "%s: Unexpected content %s of input argument #%d: %s.") , "condnb_condnum" , string(order) , 3 , "order" )
     error(errmsg)
   end
   //
@@ -140,20 +140,20 @@ function [ c , y ] = assert_condnum ( varargin )
   //
   // Compute the step
   if ( ~hflag ) then
-    h = assert_condnum_optimalh ( order ) 
+    h = condnb_condnum_optimalh ( order ) 
     h = h * (1+1.d-3*abs(x))
     // Another strategy : h = max(h , h*abs(x) )
   end
-  y = assert_condnum_evalf ( __assert_condnum_f , x )
+  y = condnb_condnum_evalf ( __condnb_condnum_f , x )
   //
   // Check size of y
   if ( size(y,"r") <> 1 & size(y,"c")  <> 1 ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected size of %s : variable has size %d while %d is expected.") , "assert_condnum" , "y=f(x)" , size(y,"*") , 1 )
+    errmsg = sprintf ( gettext ( "%s: Unexpected size of %s : variable has size %d while %d is expected.") , "condnb_condnum" , "y=f(x)" , size(y,"*") , 1 )
     error(errmsg)
   end
   //
   // Compute jacobian
-  jac = assert_condnum_firstder ( __assert_condnum_f , x , order , h )
+  jac = condnb_condnum_firstder ( __condnb_condnum_f , x , order , h )
   // Make jac a column vector
   jac = jac(:)
   if ( norm(x) == 0 ) then
@@ -176,49 +176,49 @@ function [ c , y ] = assert_condnum ( varargin )
   end
 endfunction
 
-function y = assert_condnum_evalf ( __assert_condnum_f , x )
+function y = condnb_condnum_evalf ( __condnb_condnum_f , x )
   // Evaluates the function at point x.
   // The function can be a "function" or "fptr" : directly call it.
   // If the function is a list (type=15), the first element is the function, the remaining items are the arguments.
-  if ( type(__assert_condnum_f) == 15 ) then
-    __assert_condnum_f_f = __assert_condnum_f ( 1 )
-    y = __assert_condnum_f_f ( x , __assert_condnum_f(2:$) )
+  if ( type(__condnb_condnum_f) == 15 ) then
+    __condnb_condnum_f_f = __condnb_condnum_f ( 1 )
+    y = __condnb_condnum_f_f ( x , __condnb_condnum_f(2:$) )
   else
-    y = __assert_condnum_f ( x )
+    y = __condnb_condnum_f ( x )
   end
 endfunction
 
-function jac = assert_condnum_firstder ( __assert_condnum_f , x , order , h )
+function jac = condnb_condnum_firstder ( __condnb_condnum_f , x , order , h )
   // Computes the first derivative (Jacobian matrix) by a finite difference formula
   // http://reference.wolfram.com/mathematica/tutorial/NDSolvePDE.html#c:4 (Reference for order = 6)
   if ( order == 1 ) then
-    fx = assert_condnum_evalf ( __assert_condnum_f , x )
-    fxp = assert_condnum_evalf ( __assert_condnum_f , x+h )
+    fx = condnb_condnum_evalf ( __condnb_condnum_f , x )
+    fxp = condnb_condnum_evalf ( __condnb_condnum_f , x+h )
     jac = (fxp - fx)/h
   elseif ( order == 2 ) then
-    fxp = assert_condnum_evalf ( __assert_condnum_f , x+h )
-    fxm = assert_condnum_evalf ( __assert_condnum_f , x-h )
+    fxp = condnb_condnum_evalf ( __condnb_condnum_f , x+h )
+    fxm = condnb_condnum_evalf ( __condnb_condnum_f , x-h )
     jac = (fxp - fxm)/(2*h)
   elseif ( order == 4 ) then
-    fxp = assert_condnum_evalf ( __assert_condnum_f , x+h )
-    fxm = assert_condnum_evalf ( __assert_condnum_f , x-h )
-    fxpp = assert_condnum_evalf ( __assert_condnum_f , x+2*h )
-    fxmm = assert_condnum_evalf ( __assert_condnum_f , x-2*h )
+    fxp = condnb_condnum_evalf ( __condnb_condnum_f , x+h )
+    fxm = condnb_condnum_evalf ( __condnb_condnum_f , x-h )
+    fxpp = condnb_condnum_evalf ( __condnb_condnum_f , x+2*h )
+    fxmm = condnb_condnum_evalf ( __condnb_condnum_f , x-2*h )
     jac = (-fxpp + 8*fxp - 8*fxm + fxmm)/(12*h)
   elseif ( order == 6 ) then
-    fxp = assert_condnum_evalf ( __assert_condnum_f , x+h )
-    fxm = assert_condnum_evalf ( __assert_condnum_f , x-h )
-    fxpp = assert_condnum_evalf ( __assert_condnum_f , x+2*h )
-    fxmm = assert_condnum_evalf ( __assert_condnum_f , x-2*h )
-    fxppp = assert_condnum_evalf ( __assert_condnum_f , x+3*h )
-    fxmmm = assert_condnum_evalf ( __assert_condnum_f , x-3*h )
+    fxp = condnb_condnum_evalf ( __condnb_condnum_f , x+h )
+    fxm = condnb_condnum_evalf ( __condnb_condnum_f , x-h )
+    fxpp = condnb_condnum_evalf ( __condnb_condnum_f , x+2*h )
+    fxmm = condnb_condnum_evalf ( __condnb_condnum_f , x-2*h )
+    fxppp = condnb_condnum_evalf ( __condnb_condnum_f , x+3*h )
+    fxmmm = condnb_condnum_evalf ( __condnb_condnum_f , x-3*h )
     jac = (fxppp - 9*fxpp + 45*fxp - 45*fxm + 9*fxmm - fxmmm)/(60*h)
   else
-    errmsg = sprintf ( gettext ( "%s: Unexpected order = %d provided.") , "assert_condnum_firstder" , order )
+    errmsg = sprintf ( gettext ( "%s: Unexpected order = %d provided.") , "condnb_condnum_firstder" , order )
     error(errmsg)
   end
 endfunction
-function h = assert_condnum_optimalh ( order )
+function h = condnb_condnum_optimalh ( order )
   // Returns an optimal step h given order
   // alpha1 : the power of h in the bottom term in the finite difference formula : jac = (.*f(.)+.*f(.)+...)/(.*h^alpha1)
   if ( order == 1 ) then
@@ -230,7 +230,7 @@ function h = assert_condnum_optimalh ( order )
   elseif ( order == 6 ) then
     alpha1 = 1
   else
-    errmsg = sprintf ( gettext ( "%s: Unexpected order = %d provided.") , "assert_condnum_optimalh" , order )
+    errmsg = sprintf ( gettext ( "%s: Unexpected order = %d provided.") , "condnb_condnum_optimalh" , order )
     error(errmsg)
   end
   h = %eps^(1/(alpha1+order))

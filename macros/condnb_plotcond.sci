@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function h = assert_plotcond ( funname , x )
+function h = condnb_plotcond ( funname , x )
   // Plots the condition number of a function.
   // 
   // Calling Sequence
-  //   h = assert_plotcond ( funname )
+  //   h = condnb_plotcond ( funname )
   // 
   // Parameters
   //   funname : a 1-by-1, matrix of strings, the function name
@@ -25,21 +25,21 @@ function h = assert_plotcond ( funname , x )
   // Examples
   //  // The values of atan and its condition are regular:
   //  // use a regular scale.
-  //  assert_plotcond ( "atan" , linspace(-1,1,1000) );
+  //  condnb_plotcond ( "atan" , linspace(-1,1,1000) );
   // 
   //  // The condition values of acos are positive and of very different magnitudes :
   //  // automatically switches to log scale.
-  //  assert_plotcond ( "acos" , linspace(-1,1,1000) );
-  //  assert_plotcond ( "sin" , linspace(-4,4,1000) );
+  //  condnb_plotcond ( "acos" , linspace(-1,1,1000) );
+  //  condnb_plotcond ( "sin" , linspace(-4,4,1000) );
   //
   //  // The exp values are positive and of very different magnitudes :
   //  // automatically switches to log scale.
-  //  assert_plotcond ( "exp" , linspace(-7e2,7.e2,1000) );
+  //  condnb_plotcond ( "exp" , linspace(-7e2,7.e2,1000) );
   //
   //  // The values of the condition number are very close to zero, 
   //  // but we keep the regular scale, as low condition numbers 
   //  // are of no interest for us.
-  //  assert_plotcond ( "erf" , linspace(-6,6,1000) );
+  //  condnb_plotcond ( "erf" , linspace(-6,6,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
@@ -47,7 +47,7 @@ function h = assert_plotcond ( funname , x )
   
   [lhs,rhs]=argn()
   if ( rhs<>2 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_plotcond",rhs,2);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_plotcond",rhs,2);
     error(errmsg)
   end
   //
@@ -58,7 +58,7 @@ function h = assert_plotcond ( funname , x )
   ierr = execstr(instr,"errcatch")
   if ( ierr <> 0 ) then
     le = lasterror()
-    errmsg = sprintf("%s: %s","assert_plotcond",le);
+    errmsg = sprintf("%s: %s","condnb_plotcond",le);
     error(errmsg)
   end
   // Set title
@@ -66,16 +66,16 @@ function h = assert_plotcond ( funname , x )
   ierr = execstr(instr,"errcatch")
   if ( ierr <> 0 ) then
     le = lasterror()
-    errmsg = sprintf("%s: %s","assert_plotcond",le);
+    errmsg = sprintf("%s: %s","condnb_plotcond",le);
     error(errmsg)
   end
   subplot(2,1,2)
   // Plot condition
-  instr = "plot(x,assert_" + funname + "cond)"
+  instr = "plot(x,condnb_" + funname + "cond)"
   ierr = execstr(instr,"errcatch")
   if ( ierr <> 0 ) then
     le = lasterror()
-    errmsg = sprintf("%s: %s","assert_plotcond",le);
+    errmsg = sprintf("%s: %s","condnb_plotcond",le);
     error(errmsg)
   end
   // Set title
@@ -83,7 +83,7 @@ function h = assert_plotcond ( funname , x )
   ierr = execstr(instr,"errcatch")
   if ( ierr <> 0 ) then
     le = lasterror()
-    errmsg = sprintf("%s: %s","assert_plotcond",le);
+    errmsg = sprintf("%s: %s","condnb_plotcond",le);
     error(errmsg)
   end
   // Set log scale for the function, if possible and if necessary

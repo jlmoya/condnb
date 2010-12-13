@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_erfcond ( x )
+function [c,y] = condnb_erfcond ( x )
   // Computes the condition number of the erf function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_erfcond ( x )
+  //   [c,y] = condnb_erfcond ( x )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -37,11 +37,11 @@ function [c,y] = assert_erfcond ( x )
   //</latex>
   // 
   // Examples
-  //  [c,y] = assert_erfcond ( 1 )
-  //  [c,y] = assert_erfcond ( 1.e2 )
-  //  [c,y] = assert_erfcond ( 0 )
+  //  [c,y] = condnb_erfcond ( 1 )
+  //  [c,y] = condnb_erfcond ( 1.e2 )
+  //  [c,y] = condnb_erfcond ( 0 )
   //
-  //  assert_plotcond ( "erf" , linspace(-6,6,1000) );
+  //  condnb_plotcond ( "erf" , linspace(-6,6,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
@@ -49,7 +49,7 @@ function [c,y] = assert_erfcond ( x )
   
   [lhs,rhs]=argn()
   if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_erfcond",rhs,1);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_erfcond",rhs,1);
     error(errmsg)
   end
   //

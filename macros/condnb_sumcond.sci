@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_sumcond ( x )
+function [c,y] = condnb_sumcond ( x )
   // Computes the condition number of the sum function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_sumcond ( x )
+  //   [c,y] = condnb_sumcond ( x )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -41,14 +41,14 @@ function [c,y] = assert_sumcond ( x )
   //  // A badly conditionned sum, with inaccurate result
   //  xl = 10^(1:15);
   //  x = [-xl xl+0.1];
-  //  [c,y] = assert_sumcond ( x )
+  //  [c,y] = condnb_sumcond ( x )
   //  expected = 1.5
   //
   //  // A badly conditionned sum, with accurate result !
   //  // The bad conditionning does not imply that the result is not accurate.
   //  xl = 10^(1:15);
   //  x = [-xl xl];
-  //  [c,y] = assert_sumcond ( x )
+  //  [c,y] = condnb_sumcond ( x )
   //  expected = 0
   //
   // Authors
@@ -57,7 +57,7 @@ function [c,y] = assert_sumcond ( x )
   
   [lhs,rhs]=argn()
   if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_sumcond",rhs,1);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_sumcond",rhs,1);
     error(errmsg)
   end
   //

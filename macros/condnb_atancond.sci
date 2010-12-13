@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_atancond ( x )
+function [c,y] = condnb_atancond ( x )
   // Computes the condition number of the atan function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_atancond ( x )
+  //   [c,y] = condnb_atancond ( x )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -29,10 +29,10 @@ function [c,y] = assert_atancond ( x )
   //</latex>
   // 
   // Examples
-  //  [c,y] = assert_atancond ( 0 )        // c=1
-  //  [c,y] = assert_atancond ( 0.5 )      // c~1
+  //  [c,y] = condnb_atancond ( 0 )        // c=1
+  //  [c,y] = condnb_atancond ( 0.5 )      // c~1
   //
-  //  assert_plotcond ( "atan" , linspace(-10,10,1000) );
+  //  condnb_plotcond ( "atan" , linspace(-10,10,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
@@ -40,7 +40,7 @@ function [c,y] = assert_atancond ( x )
   
   [lhs,rhs]=argn()
   if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_atancond",rhs,1);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_atancond",rhs,1);
     error(errmsg)
   end
   //

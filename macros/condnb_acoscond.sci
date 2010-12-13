@@ -6,11 +6,11 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = assert_acoscond ( x )
+function [c,y] = condnb_acoscond ( x )
   // Computes the condition number of the acos function.
   // 
   // Calling Sequence
-  //   [c,y] = assert_acoscond ( x )
+  //   [c,y] = condnb_acoscond ( x )
   // 
   // Parameters
   //   x : a n-by-m matrix of doubles
@@ -32,14 +32,14 @@ function [c,y] = assert_acoscond ( x )
   //</latex>
   // 
   // Examples
-  //  [c,y] = assert_acoscond ( 0.5 )        // c~1
-  //  [c,y] = assert_acoscond ( 1-%eps/2 )   // c~10^7
-  //  [c,y] = assert_acoscond ( -1+%eps/2 )  // c~10^7
-  //  assert_acoscond ( -1 ) // %inf
-  //  assert_acoscond ( 1 )  // %inf
-  //  assert_acoscond ( 0 )  // 0
+  //  [c,y] = condnb_acoscond ( 0.5 )        // c~1
+  //  [c,y] = condnb_acoscond ( 1-%eps/2 )   // c~10^7
+  //  [c,y] = condnb_acoscond ( -1+%eps/2 )  // c~10^7
+  //  condnb_acoscond ( -1 ) // %inf
+  //  condnb_acoscond ( 1 )  // %inf
+  //  condnb_acoscond ( 0 )  // 0
   //
-  //  assert_plotcond ( "acos" , linspace(-1,1,1000) );
+  //  condnb_plotcond ( "acos" , linspace(-1,1,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010
@@ -47,7 +47,7 @@ function [c,y] = assert_acoscond ( x )
   
   [lhs,rhs]=argn()
   if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_acoscond",rhs,1);
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_acoscond",rhs,1);
     error(errmsg)
   end
   //
