@@ -1,10 +1,10 @@
 //
-// This help file was automatically generated from assert_acoscond.sci using help_from_sci().
+// This help file was automatically generated from condnb_acoscond.sci using help_from_sci().
 // PLEASE DO NOT EDIT
 //
 mode(1)
 //
-// Demo of assert_acoscond.sci
+// Demo of condnb_acoscond.sci
 //
 
 [c,y] = assert_acoscond ( 0.5 )        // c~1
@@ -22,6 +22,6 @@ halt()   // Press return to continue
 //
 // Load this script into the editor
 //
-filename = "assert_acoscond.sce";
+filename = "condnb_acoscond.sce";
 dname = get_absolute_file_path(filename);
 editor ( fullfile(dname,filename) );

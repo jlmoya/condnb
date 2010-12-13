@@ -2,11 +2,11 @@
 
 <!--
  * 
- * This help file was generated from assert_erfinvcond.sci using help_from_sci().
+ * This help file was generated from condnb_erfinvcond.sci using help_from_sci().
  * 
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="assert_erfinvcond" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="condnb_erfinvcond" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>assert_erfinvcond</refname><refpurpose>Computes the condition number of the erfinv function.</refpurpose>
+    <refname>condnb_erfinvcond</refname><refpurpose>Computes the condition number of the erfinv function.</refpurpose>
   </refnamediv>
 
 

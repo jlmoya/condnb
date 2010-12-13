@@ -1,10 +1,10 @@
 //
-// This help file was automatically generated from assert_asincond.sci using help_from_sci().
+// This help file was automatically generated from condnb_asincond.sci using help_from_sci().
 // PLEASE DO NOT EDIT
 //
 mode(1)
 //
-// Demo of assert_asincond.sci
+// Demo of condnb_asincond.sci
 //
 
 [c,y] = assert_asincond ( 0 )         // 1
@@ -26,6 +26,6 @@ halt()   // Press return to continue
 //
 // Load this script into the editor
 //
-filename = "assert_asincond.sce";
+filename = "condnb_asincond.sce";
 dname = get_absolute_file_path(filename);
 editor ( fullfile(dname,filename) );

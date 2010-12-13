@@ -2,11 +2,11 @@
 
 <!--
  * 
- * This help file was generated from assert_asincond.sci using help_from_sci().
+ * This help file was generated from condnb_asincond.sci using help_from_sci().
  * 
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="assert_asincond" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="condnb_asincond" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>assert_asincond</refname><refpurpose>Computes the condition number of the asin function.</refpurpose>
+    <refname>condnb_asincond</refname><refpurpose>Computes the condition number of the asin function.</refpurpose>
   </refnamediv>
 
 

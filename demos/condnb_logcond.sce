@@ -1,10 +1,10 @@
 //
-// This help file was automatically generated from assert_logcond.sci using help_from_sci().
+// This help file was automatically generated from condnb_logcond.sci using help_from_sci().
 // PLEASE DO NOT EDIT
 //
 mode(1)
 //
-// Demo of assert_logcond.sci
+// Demo of condnb_logcond.sci
 //
 
 [c,y] = assert_logcond ( 2 )
@@ -24,6 +24,6 @@ halt()   // Press return to continue
 //
 // Load this script into the editor
 //
-filename = "assert_logcond.sce";
+filename = "condnb_logcond.sce";
 dname = get_absolute_file_path(filename);
 editor ( fullfile(dname,filename) );

@@ -1,10 +1,10 @@
 //
-// This help file was automatically generated from assert_powcond.sci using help_from_sci().
+// This help file was automatically generated from condnb_powcond.sci using help_from_sci().
 // PLEASE DO NOT EDIT
 //
 mode(1)
 //
-// Demo of assert_powcond.sci
+// Demo of condnb_powcond.sci
 //
 
 // Good condition
@@ -26,6 +26,6 @@ halt()   // Press return to continue
 //
 // Load this script into the editor
 //
-filename = "assert_powcond.sce";
+filename = "condnb_powcond.sce";
 dname = get_absolute_file_path(filename);
 editor ( fullfile(dname,filename) );

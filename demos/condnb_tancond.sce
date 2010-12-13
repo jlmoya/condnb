@@ -1,10 +1,10 @@
 //
-// This help file was automatically generated from assert_tancond.sci using help_from_sci().
+// This help file was automatically generated from condnb_tancond.sci using help_from_sci().
 // PLEASE DO NOT EDIT
 //
 mode(1)
 //
-// Demo of assert_tancond.sci
+// Demo of condnb_tancond.sci
 //
 
 [c,y] = assert_tancond ( 1 )
@@ -20,6 +20,6 @@ halt()   // Press return to continue
 //
 // Load this script into the editor
 //
-filename = "assert_tancond.sce";
+filename = "condnb_tancond.sce";
 dname = get_absolute_file_path(filename);
 editor ( fullfile(dname,filename) );

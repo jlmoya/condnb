@@ -2,11 +2,11 @@
 
 <!--
  * 
- * This help file was generated from assert_powcond.sci using help_from_sci().
+ * This help file was generated from condnb_powcond.sci using help_from_sci().
  * 
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="assert_powcond" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="condnb_powcond" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>assert_powcond</refname><refpurpose>Computes the condition number of the pow function.</refpurpose>
+    <refname>condnb_powcond</refname><refpurpose>Computes the condition number of the pow function.</refpurpose>
   </refnamediv>
 
 

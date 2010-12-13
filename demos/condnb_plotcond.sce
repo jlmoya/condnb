@@ -1,10 +1,10 @@
 //
-// This help file was automatically generated from assert_plotcond.sci using help_from_sci().
+// This help file was automatically generated from condnb_plotcond.sci using help_from_sci().
 // PLEASE DO NOT EDIT
 //
 mode(1)
 //
-// Demo of assert_plotcond.sci
+// Demo of condnb_plotcond.sci
 //
 
 // The values of atan and its condition are regular:
@@ -33,6 +33,6 @@ halt()   // Press return to continue
 //
 // Load this script into the editor
 //
-filename = "assert_plotcond.sce";
+filename = "condnb_plotcond.sce";
 dname = get_absolute_file_path(filename);
 editor ( fullfile(dname,filename) );

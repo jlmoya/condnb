@@ -1,10 +1,10 @@
 //
-// This help file was automatically generated from assert_condnum.sci using help_from_sci().
+// This help file was automatically generated from condnb_condnum.sci using help_from_sci().
 // PLEASE DO NOT EDIT
 //
 mode(1)
 //
-// Demo of assert_condnum.sci
+// Demo of condnb_condnum.sci
 //
 
 // Show that sin can be ill-conditionned
@@ -69,6 +69,6 @@ halt()   // Press return to continue
 //
 // Load this script into the editor
 //
-filename = "assert_condnum.sce";
+filename = "condnb_condnum.sce";
 dname = get_absolute_file_path(filename);
 editor ( fullfile(dname,filename) );

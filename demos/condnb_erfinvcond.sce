@@ -1,10 +1,10 @@
 //
-// This help file was automatically generated from assert_erfinvcond.sci using help_from_sci().
+// This help file was automatically generated from condnb_erfinvcond.sci using help_from_sci().
 // PLEASE DO NOT EDIT
 //
 mode(1)
 //
-// Demo of assert_erfinvcond.sci
+// Demo of condnb_erfinvcond.sci
 //
 
 [c,y] = assert_erfinvcond ( 0 ) // 1
@@ -19,6 +19,6 @@ halt()   // Press return to continue
 //
 // Load this script into the editor
 //
-filename = "assert_erfinvcond.sce";
+filename = "condnb_erfinvcond.sce";
 dname = get_absolute_file_path(filename);
 editor ( fullfile(dname,filename) );
