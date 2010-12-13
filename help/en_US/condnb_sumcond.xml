@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from assert_sumcond.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="assert_sumcond" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>assert_sumcond</refname><refpurpose>Computes the condition number of the sum function.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [c,y] = assert_sumcond ( x )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a n-by-m matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>c :</term>
+      <listitem><para> a n-by-m matrix of doubles, the condition number</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a n-by-m, matrix of doubles, the function values</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Computes the condition number of the sum function.
+The sum function has a large condition number if
+the sum is small, but the values are of opposite sign
+and of very different magnitudes.
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+c(x) = \frac { \sum_{i=1,n} |x_i|}{\left| S(x) \right|}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+where
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+S(x) = \sum_{i=1,n} x_i
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// A badly conditionned sum, with inaccurate result
+xl = 10^(1:15);
+x = [-xl xl+0.1];
+[c,y] = assert_sumcond ( x )
+expected = 1.5
+
+// A badly conditionned sum, with accurate result !
+// The bad conditionning does not imply that the result is not accurate.
+xl = 10^(1:15);
+x = [-xl xl];
+[c,y] = assert_sumcond ( x )
+expected = 0
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin, DIGITEO, 2010</member>
+   </simplelist>
+</refsection>
+</refentry>

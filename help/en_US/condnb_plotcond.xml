@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from assert_plotcond.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="assert_plotcond" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>assert_plotcond</refname><refpurpose>Plots the condition number of a function.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   h = assert_plotcond ( funname )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>funname :</term>
+      <listitem><para> a 1-by-1, matrix of strings, the function name</para></listitem></varlistentry>
+   <varlistentry><term>h :</term>
+      <listitem><para> the graphics handle</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Plots the condition number of the function with the function itself.
+Automatically switches to log-scale for f and its condition, if possible
+and if necessary.
+Move the y-label to the left if x data contains mixed signs.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// The values of atan and its condition are regular:
+// use a regular scale.
+assert_plotcond ( "atan" , linspace(-1,1,1000) );
+
+// The condition values of acos are positive and of very different magnitudes :
+// automatically switches to log scale.
+assert_plotcond ( "acos" , linspace(-1,1,1000) );
+assert_plotcond ( "sin" , linspace(-4,4,1000) );
+
+// The exp values are positive and of very different magnitudes :
+// automatically switches to log scale.
+assert_plotcond ( "exp" , linspace(-7e2,7.e2,1000) );
+
+// The values of the condition number are very close to zero,
+// but we keep the regular scale, as low condition numbers
+// are of no interest for us.
+assert_plotcond ( "erf" , linspace(-6,6,1000) );
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin, DIGITEO, 2010</member>
+   </simplelist>
+</refsection>
+</refentry>

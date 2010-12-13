@@ -1,0 +1,53 @@
+// Copyright (C) 2010 - DIGITEO - Michael Baudin
+//
+// This file must be used under the terms of the CeCILL.
+// This source file is licensed as described in the file COPYING, which
+// you should have received as part of this distribution.  The terms
+// are also available at
+// http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
+
+function [c,y] = assert_coscond ( x )
+  // Computes the condition number of the cos function.
+  // 
+  // Calling Sequence
+  //   [c,y] = assert_coscond ( x )
+  // 
+  // Parameters
+  //   x : a n-by-m matrix of doubles
+  //   c : a n-by-m matrix of doubles, the condition number
+  //   y : a n-by-m, matrix of doubles, the function values
+  // 
+  // Description
+  // Computes the condition number of the cos function.
+  // The cos function has a large condition number if 
+  //   <itemizedlist>
+  //   <listitem>x is large,</listitem>
+  //   <listitem>x-pi/2 is an integer multiple of pi (where cos(x)=0).</listitem>
+  //   </itemizedlist>
+  //
+  //<latex>
+  //\begin{eqnarray}
+  //c(x) = \left| \frac{x \sin(x)}{\cos(x)} \right|
+  //\end{eqnarray}
+  //</latex>
+  // 
+  // Examples
+  //  [c,y] = assert_coscond ( 1 ) // ~1
+  //  [c,y] = assert_coscond ( %pi/2 ) // ~10^16
+  //
+  //  assert_plotcond ( "cos" , linspace(-4,4,1000) );
+  //
+  // Authors
+  // Michael Baudin, DIGITEO, 2010
+  //
+  
+  [lhs,rhs]=argn()
+  if ( rhs<>1 ) then
+    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","assert_coscond",rhs,1);
+    error(errmsg)
+  end
+  //
+  y = cos(x)
+  c = abs(x.*sin(x)) ./ abs(y)
+endfunction
+
