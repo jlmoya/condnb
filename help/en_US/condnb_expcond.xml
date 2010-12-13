@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = assert_expcond ( x )
+   [c,y] = condnb_expcond ( x )
    
    </synopsis>
 </refsynopsisdiv>
@@ -64,10 +64,10 @@ c(x) = |x|
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = assert_expcond ( 1 )
-[c,y] = assert_expcond ( 1.e2 )
+[c,y] = condnb_expcond ( 1 )
+[c,y] = condnb_expcond ( 1.e2 )
 
-assert_plotcond ( "exp" , linspace(-7e2,7.e2,1000) );
+condnb_plotcond ( "exp" , linspace(-7e2,7.e2,1000) );
 
    ]]></programlisting>
 </refsection>

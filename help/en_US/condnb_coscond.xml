@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = assert_coscond ( x )
+   [c,y] = condnb_coscond ( x )
    
    </synopsis>
 </refsynopsisdiv>
@@ -65,10 +65,10 @@ c(x) = \left| \frac{x \sin(x)}{\cos(x)} \right|
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = assert_coscond ( 1 ) // ~1
-[c,y] = assert_coscond ( %pi/2 ) // ~10^16
+[c,y] = condnb_coscond ( 1 ) // ~1
+[c,y] = condnb_coscond ( %pi/2 ) // ~10^16
 
-assert_plotcond ( "cos" , linspace(-4,4,1000) );
+condnb_plotcond ( "cos" , linspace(-4,4,1000) );
 
    ]]></programlisting>
 </refsection>

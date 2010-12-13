@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = assert_atancond ( x )
+   [c,y] = condnb_atancond ( x )
    
    </synopsis>
 </refsynopsisdiv>
@@ -62,10 +62,10 @@ c(x) = \left| \frac{x}{\sqrt{1+x^2}\arctan(x)} \right|
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = assert_atancond ( 0 )        // c=1
-[c,y] = assert_atancond ( 0.5 )      // c~1
+[c,y] = condnb_atancond ( 0 )        // c=1
+[c,y] = condnb_atancond ( 0.5 )      // c~1
 
-assert_plotcond ( "atan" , linspace(-10,10,1000) );
+condnb_plotcond ( "atan" , linspace(-10,10,1000) );
 
    ]]></programlisting>
 </refsection>

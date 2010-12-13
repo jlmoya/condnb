@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = assert_erfcond ( x )
+   [c,y] = condnb_erfcond ( x )
    
    </synopsis>
 </refsynopsisdiv>
@@ -72,11 +72,11 @@ f(x) = \mbox{erf}(x)
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = assert_erfcond ( 1 )
-[c,y] = assert_erfcond ( 1.e2 )
-[c,y] = assert_erfcond ( 0 )
+[c,y] = condnb_erfcond ( 1 )
+[c,y] = condnb_erfcond ( 1.e2 )
+[c,y] = condnb_erfcond ( 0 )
 
-assert_plotcond ( "erf" , linspace(-6,6,1000) );
+condnb_plotcond ( "erf" , linspace(-6,6,1000) );
 
    ]]></programlisting>
 </refsection>

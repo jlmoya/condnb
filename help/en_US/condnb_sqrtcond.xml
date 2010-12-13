@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = assert_sqrtcond ( x )
+   [c,y] = condnb_sqrtcond ( x )
    
    </synopsis>
 </refsynopsisdiv>
@@ -61,7 +61,7 @@ c(x) = 1/2
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = assert_sqrtcond ( 2 )
+[c,y] = condnb_sqrtcond ( 2 )
 
    ]]></programlisting>
 </refsection>

@@ -7,11 +7,11 @@ mode(1)
 // Demo of condnb_coscond.sci
 //
 
-[c,y] = assert_coscond ( 1 ) // ~1
-[c,y] = assert_coscond ( %pi/2 ) // ~10^16
+[c,y] = condnb_coscond ( 1 ) // ~1
+[c,y] = condnb_coscond ( %pi/2 ) // ~10^16
 halt()   // Press return to continue
  
-assert_plotcond ( "cos" , linspace(-4,4,1000) );
+condnb_plotcond ( "cos" , linspace(-4,4,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

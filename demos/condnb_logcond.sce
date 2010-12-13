@@ -7,14 +7,14 @@ mode(1)
 // Demo of condnb_logcond.sci
 //
 
-[c,y] = assert_logcond ( 2 )
-[c,y] = assert_logcond ( 1 )
+[c,y] = condnb_logcond ( 2 )
+[c,y] = condnb_logcond ( 1 )
 halt()   // Press return to continue
  
 // Plot the condition number of log, for positive values.
 h = scf();
 x = linspace(1.e-10,10,1000);
-c = assert_logcond ( x );
+c = condnb_logcond ( x );
 plot(x,c)
 // Turn on log-scale
 h.children.log_flags = "nln"

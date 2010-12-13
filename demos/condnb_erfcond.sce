@@ -7,12 +7,12 @@ mode(1)
 // Demo of condnb_erfcond.sci
 //
 
-[c,y] = assert_erfcond ( 1 )
-[c,y] = assert_erfcond ( 1.e2 )
-[c,y] = assert_erfcond ( 0 )
+[c,y] = condnb_erfcond ( 1 )
+[c,y] = condnb_erfcond ( 1.e2 )
+[c,y] = condnb_erfcond ( 0 )
 halt()   // Press return to continue
  
-assert_plotcond ( "erf" , linspace(-6,6,1000) );
+condnb_plotcond ( "erf" , linspace(-6,6,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

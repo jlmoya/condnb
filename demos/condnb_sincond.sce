@@ -7,18 +7,18 @@ mode(1)
 // Demo of condnb_sincond.sci
 //
 
-[c,y] = assert_sincond ( 1 )
-c = assert_sincond ( 0 ) // c = 1
+[c,y] = condnb_sincond ( 1 )
+c = condnb_sincond ( 0 ) // c = 1
 halt()   // Press return to continue
  
 // http://bugzilla.scilab.org/show_bug.cgi?id=5738
-[c,y] = assert_sincond ( %pi )
+[c,y] = condnb_sincond ( %pi )
 245850922/78256779 == %pi
 // XCAS : evalf(sin(245850922/78256779),50)
 expected = 0.781793661990754354001e-16
 halt()   // Press return to continue
  
-assert_plotcond ( "sin" , linspace(-4,4,1000) );
+condnb_plotcond ( "sin" , linspace(-4,4,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

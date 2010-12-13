@@ -7,15 +7,15 @@ mode(1)
 // Demo of condnb_acoscond.sci
 //
 
-[c,y] = assert_acoscond ( 0.5 )        // c~1
-[c,y] = assert_acoscond ( 1-%eps/2 )   // c~10^7
-[c,y] = assert_acoscond ( -1+%eps/2 )  // c~10^7
-assert_acoscond ( -1 ) // %inf
-assert_acoscond ( 1 )  // %inf
-assert_acoscond ( 0 )  // 0
+[c,y] = condnb_acoscond ( 0.5 )        // c~1
+[c,y] = condnb_acoscond ( 1-%eps/2 )   // c~10^7
+[c,y] = condnb_acoscond ( -1+%eps/2 )  // c~10^7
+condnb_acoscond ( -1 ) // %inf
+condnb_acoscond ( 1 )  // %inf
+condnb_acoscond ( 0 )  // 0
 halt()   // Press return to continue
  
-assert_plotcond ( "acos" , linspace(-1,1,1000) );
+condnb_plotcond ( "acos" , linspace(-1,1,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

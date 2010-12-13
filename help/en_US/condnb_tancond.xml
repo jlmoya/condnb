@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = assert_tancond ( x )
+   [c,y] = condnb_tancond ( x )
    
    </synopsis>
 </refsynopsisdiv>
@@ -66,12 +66,12 @@ c(x) = \left| \frac{x}{\cos(x) \sin(x)} \right|
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = assert_tancond ( 1 )
-[c,y] = assert_tancond ( 0 )     // 1
-[c,y] = assert_tancond ( %pi/2 )
-[c,y] = assert_tancond ( %pi )
+[c,y] = condnb_tancond ( 1 )
+[c,y] = condnb_tancond ( 0 )     // 1
+[c,y] = condnb_tancond ( %pi/2 )
+[c,y] = condnb_tancond ( %pi )
 
-assert_plotcond ( "tan" , linspace(-4,4,1000) );
+condnb_plotcond ( "tan" , linspace(-4,4,1000) );
 
    ]]></programlisting>
 </refsection>

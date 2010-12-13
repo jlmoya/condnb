@@ -7,19 +7,19 @@ mode(1)
 // Demo of condnb_asincond.sci
 //
 
-[c,y] = assert_asincond ( 0 )         // 1
-[c,y] = assert_asincond ( 0.5 )       // c~1
-[c,y] = assert_asincond ( 1-%eps/2 )  // c~10^7
-[c,y] = assert_asincond ( -1+%eps/2 ) // c~10^7
-[c,y] = assert_asincond ( 1 )         // %inf
-[c,y] = assert_asincond ( -1 )        // %inf
+[c,y] = condnb_asincond ( 0 )         // 1
+[c,y] = condnb_asincond ( 0.5 )       // c~1
+[c,y] = condnb_asincond ( 1-%eps/2 )  // c~10^7
+[c,y] = condnb_asincond ( -1+%eps/2 ) // c~10^7
+[c,y] = condnb_asincond ( 1 )         // %inf
+[c,y] = condnb_asincond ( -1 )        // %inf
 halt()   // Press return to continue
  
 // Vectorized call
-assert_asincond ( [0 0.1 0.2 0.5] )
+condnb_asincond ( [0 0.1 0.2 0.5] )
 halt()   // Press return to continue
  
-assert_plotcond ( "asin" , linspace(-1,1,1000) );
+condnb_plotcond ( "asin" , linspace(-1,1,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

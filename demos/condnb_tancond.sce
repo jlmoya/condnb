@@ -7,13 +7,13 @@ mode(1)
 // Demo of condnb_tancond.sci
 //
 
-[c,y] = assert_tancond ( 1 )
-[c,y] = assert_tancond ( 0 )     // 1
-[c,y] = assert_tancond ( %pi/2 )
-[c,y] = assert_tancond ( %pi )
+[c,y] = condnb_tancond ( 1 )
+[c,y] = condnb_tancond ( 0 )     // 1
+[c,y] = condnb_tancond ( %pi/2 )
+[c,y] = condnb_tancond ( %pi )
 halt()   // Press return to continue
  
-assert_plotcond ( "tan" , linspace(-4,4,1000) );
+condnb_plotcond ( "tan" , linspace(-4,4,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

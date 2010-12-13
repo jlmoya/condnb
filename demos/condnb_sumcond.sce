@@ -10,7 +10,7 @@ mode(1)
 // A badly conditionned sum, with inaccurate result
 xl = 10^(1:15);
 x = [-xl xl+0.1];
-[c,y] = assert_sumcond ( x )
+[c,y] = condnb_sumcond ( x )
 expected = 1.5
 halt()   // Press return to continue
  
@@ -18,7 +18,7 @@ halt()   // Press return to continue
 // The bad conditionning does not imply that the result is not accurate.
 xl = 10^(1:15);
 x = [-xl xl];
-[c,y] = assert_sumcond ( x )
+[c,y] = condnb_sumcond ( x )
 expected = 0
 halt()   // Press return to continue
  

@@ -8,17 +8,17 @@ mode(1)
 //
 
 // Good condition
-[c,y] = assert_powcond ( 2 , 5 )
+[c,y] = condnb_powcond ( 2 , 5 )
 halt()   // Press return to continue
  
 // Extremelly bad condition
-[c,y] = assert_powcond ( 1.000000000000001 , 1.e15 )
+[c,y] = condnb_powcond ( 1.000000000000001 , 1.e15 )
 expected = 2.718281828459043876 // With Mathematica
 halt()   // Press return to continue
  
 // Another one : http://bugzilla.scilab.org/show_bug.cgi?id=4048
 y = 0.9999999999999999^-18014398509482000
-[c,y] = assert_powcond ( 0.9999999999999999 , -18014398509482000 )
+[c,y] = condnb_powcond ( 0.9999999999999999 , -18014398509482000 )
 expected = 6.05836432903779269 // With XCAS
 halt()   // Press return to continue
  

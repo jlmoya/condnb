@@ -13,13 +13,13 @@ function [c,y] = sincond (x)
 y = sin(x)
 c = abs(x.*cos(x)) ./ abs(y)
 endfunction
-[ c , y ] = assert_condnum ( sin , 1.e-100 )         // c~1
-[ c , y ] = assert_condnum ( sin , 0 )               // c = nan
-[ c , y ] = assert_condnum ( sin , 3.14159 )         // c ~10^6
-[ c , y ] = assert_condnum ( sin , 3.141592653 )     // c ~10^9
-[ c , y ] = assert_condnum ( sin , 3.1415926535898 ) // c ~10^14
-[ c , y ] = assert_condnum ( sin , %pi )             // c ~10^16
-[ c , y ] = assert_condnum ( sin , 1.000000357564167061e5 ) // c ~10^16
+[ c , y ] = condnb_condnum ( sin , 1.e-100 )         // c~1
+[ c , y ] = condnb_condnum ( sin , 0 )               // c = nan
+[ c , y ] = condnb_condnum ( sin , 3.14159 )         // c ~10^6
+[ c , y ] = condnb_condnum ( sin , 3.141592653 )     // c ~10^9
+[ c , y ] = condnb_condnum ( sin , 3.1415926535898 ) // c ~10^14
+[ c , y ] = condnb_condnum ( sin , %pi )             // c ~10^16
+[ c , y ] = condnb_condnum ( sin , 1.000000357564167061e5 ) // c ~10^16
 halt()   // Press return to continue
  
 // An ill-conditionned case for the sum.
@@ -32,7 +32,7 @@ xl = 10^(1:15);
 x = [-xl xl+0.1];
 yExpected = 1.5
 cExpected = sumcond(x) // c~10^15
-[ c , y ] = assert_condnum ( sum , x )
+[ c , y ] = condnb_condnum ( sum , x )
 halt()   // Press return to continue
  
 // Check various orders for the sqrt function.
@@ -42,27 +42,27 @@ y = sum(x)
 c = 1/2
 endfunction
 // The condition number is 0.5.
-cc = assert_condnum ( sqrt , 1 , 1 )
-cc = assert_condnum ( sqrt , 1 , 2 )
-cc = assert_condnum ( sqrt , 1 , 4 )
-cc = assert_condnum ( sqrt , 1 , 6 )
+cc = condnb_condnum ( sqrt , 1 , 1 )
+cc = condnb_condnum ( sqrt , 1 , 2 )
+cc = condnb_condnum ( sqrt , 1 , 4 )
+cc = condnb_condnum ( sqrt , 1 , 6 )
 // Make a loop
 x = 1.;
 order = [1 2 4 6];
 for k = 1:4
-cc = assert_condnum ( sqrt , x , order(k) );
+cc = condnb_condnum ( sqrt , x , order(k) );
 ce = sqrtcond ( x );
-d = assert_computedigits(cc,ce);
+d = condnb_computedigits(cc,ce);
 disp([order(k) cc ce d])
 end
 halt()   // Press return to continue
  
 // Use default order, but configure h
-[cc,yc] = assert_condnum ( sqrt , 1 , [] , 1.e-8 )
+[cc,yc] = condnb_condnum ( sqrt , 1 , [] , 1.e-8 )
 // Use default order and h
-[cc,yc] = assert_condnum ( sqrt , 1 , [] , [] )
+[cc,yc] = condnb_condnum ( sqrt , 1 , [] , [] )
 // Set order, use default h
-[cc,yc] = assert_condnum ( sqrt , 1 , 4 , [] );
+[cc,yc] = condnb_condnum ( sqrt , 1 , 4 , [] );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

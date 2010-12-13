@@ -7,12 +7,12 @@ mode(1)
 // Demo of condnb_erfinvcond.sci
 //
 
-[c,y] = assert_erfinvcond ( 0 ) // 1
-[c,y] = assert_erfinvcond ( 0.5 )
-[c,y] = assert_erfinvcond ( 1.e2 )
+[c,y] = condnb_erfinvcond ( 0 ) // 1
+[c,y] = condnb_erfinvcond ( 0.5 )
+[c,y] = condnb_erfinvcond ( 1.e2 )
 halt()   // Press return to continue
  
-assert_plotcond ( "erfinv" , linspace(-1,1,1000) );
+condnb_plotcond ( "erfinv" , linspace(-1,1,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

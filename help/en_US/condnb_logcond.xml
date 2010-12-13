@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = assert_logcond ( x )
+   [c,y] = condnb_logcond ( x )
    
    </synopsis>
 </refsynopsisdiv>
@@ -61,13 +61,13 @@ c(x) = \frac{1}{|\log(x)|}
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = assert_logcond ( 2 )
-[c,y] = assert_logcond ( 1 )
+[c,y] = condnb_logcond ( 2 )
+[c,y] = condnb_logcond ( 1 )
 
 // Plot the condition number of log, for positive values.
 h = scf();
 x = linspace(1.e-10,10,1000);
-c = assert_logcond ( x );
+c = condnb_logcond ( x );
 plot(x,c)
 // Turn on log-scale
 h.children.log_flags = "nln"
