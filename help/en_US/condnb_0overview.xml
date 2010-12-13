@@ -92,7 +92,7 @@
     <para>
     For several elementary functions, we provide the exact condition number.
     In the case where the condition number is not provided, the user may call the
-    <literal>assert_condnum</literal> function, which uses finite differences to
+    <literal>condnb_condnum</literal> function, which uses finite differences to
     estimate it.
     </para>
 
@@ -116,7 +116,7 @@ function x = myinvnorstd ( p )
 endfunction
 p = linspace(1e-5,1-1e-5,1000);
 for k = 1 : size(p,"*")
-  c(k) = assert_condnum(myinvnorstd,p(k));
+  c(k) = condnb_condnum(myinvnorstd,p(k));
 end
 h = scf();
 plot(p,c)
@@ -136,7 +136,7 @@ function x = myinvnorstdq ( q )
 endfunction
 q = linspace(1e-5,1-1e-5,1000);
 for k = 1 : size(q,"*")
-  c(k) = assert_condnum(myinvnorstdq,q(k));
+  c(k) = condnb_condnum(myinvnorstdq,q(k));
 end
 h = scf();
 plot(q,c)
@@ -148,18 +148,18 @@ xtitle("Conditionning of Inverse Normal Standard","q","Condition Number");
 // The condition number is never greater than 1.e4, which is not 
 // very large, but should be noticed in accuracy tests.
 // The symetric behaviour will be observed with respect to q.
-h = scf();
-subplot(2,1,1);
-x = linspace(-40,10,1000);
-p = mynorstd ( x );
-plot(x,p);
 function p = mynorstd ( x )
   mu = zeros(x)
   std = ones(x)
   p=cdfnor("PQ",x,mu,std)
 endfunction
+h = scf();
+subplot(2,1,1);
+x = linspace(-40,10,1000);
+p = mynorstd ( x );
+plot(x,p);
 for k = 1 : size(x,"*")
-  c(k) = assert_condnum(mynorstd,x(k));
+  c(k) = condnb_condnum(mynorstd,x(k));
 end
 subplot(2,1,2);
 plot(x,c)
