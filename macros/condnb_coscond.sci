@@ -41,11 +41,14 @@ function [c,y] = condnb_coscond ( x )
   // Michael Baudin, DIGITEO, 2010
   //
   
-  [lhs,rhs]=argn()
-  if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_coscond",rhs,1);
-    error(errmsg)
-  end
+  [lhs, rhs] = argn()
+  apifun_checkrhs ( "condnb_coscond" , rhs , 1:1 )
+  apifun_checklhs ( "condnb_coscond" , lhs , 0:2 )
+  //
+  // Check type
+  apifun_checktype ( "condnb_coscond" , x , "x" , 1 , "constant" )
+  // Check size : OK
+  // Check content : OK
   //
   y = cos(x)
   c = abs(x.*sin(x)) ./ abs(y)

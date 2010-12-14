@@ -47,11 +47,14 @@ function [c,y] = condnb_sincond ( x )
   // Michael Baudin, DIGITEO, 2010
   //
   
-  [lhs,rhs]=argn()
-  if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_sincond",rhs,1);
-    error(errmsg)
-  end
+  [lhs, rhs] = argn()
+  apifun_checkrhs ( "condnb_sincond" , rhs , 1:1 )
+  apifun_checklhs ( "condnb_sincond" , lhs , 0:2 )
+  //
+  // Check type
+  apifun_checktype ( "condnb_sincond" , x , "x" , 1 , "constant" )
+  // Check size : OK
+  // Check content : OK
   //
   y = sin(x)
   c = zeros(x)

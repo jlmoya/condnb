@@ -4,4 +4,6 @@ condnb (not released yet)
     * Created module from functions in the assert module.
     * Added unit tests for exp, log, pow and sqrt.
     * Updated Overview ; added Quick Start.
+    * Updated implementation of plotcond.
+    * Use apifun.
 

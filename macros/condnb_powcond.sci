@@ -45,11 +45,15 @@ function [c,y] = condnb_powcond ( x , a )
   // Michael Baudin, DIGITEO, 2010
   //
   
-  [lhs,rhs]=argn()
-  if ( rhs<>2 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_powcond",rhs,2);
-    error(errmsg)
-  end
+  [lhs, rhs] = argn()
+  apifun_checkrhs ( "condnb_powcond" , rhs , 2:2 )
+  apifun_checklhs ( "condnb_powcond" , lhs , 0:2 )
+  //
+  // Check type
+  apifun_checktype ( "condnb_powcond" , x , "x" , 1 , "constant" )
+  apifun_checktype ( "condnb_powcond" , a , "a" , 2 , "constant" )
+  // Check size : OK
+  // Check content : OK
   //
   y = x .^ a
   c = abs(a)

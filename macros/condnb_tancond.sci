@@ -44,11 +44,14 @@ function [c,y] = condnb_tancond ( x )
   // Michael Baudin, DIGITEO, 2010
   //
   
-  [lhs,rhs]=argn()
-  if ( rhs<>1 ) then
-    errmsg = sprintf("%s: Unexpected number of arguments : %d provided while %d are expected.","condnb_tancond",rhs,1);
-    error(errmsg)
-  end
+  [lhs, rhs] = argn()
+  apifun_checkrhs ( "condnb_tancond" , rhs , 1:1 )
+  apifun_checklhs ( "condnb_tancond" , lhs , 0:2 )
+  //
+  // Check type
+  apifun_checktype ( "condnb_tancond" , x , "x" , 1 , "constant" )
+  // Check size : OK
+  // Check content : OK
   //
   y = tan(x)
   c = zeros(x)

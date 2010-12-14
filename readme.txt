@@ -8,6 +8,14 @@ Their goal is to evaluate the potential numerical difficulty of evaluating
 numerically a function at a given point. 
 We may use this module while testing a given function. 
 
+The toolbox is based on macros.
+
+To get an overview of the functions in this module, use :
+
+help condnb_overview
+
+This module uses the apifun module.
+
 Features
 --------
 
@@ -28,16 +36,10 @@ The following is a list of the current functions :
  * condnb_sumcond : Computes the condition number of the sum function.
  * condnb_tancond : Computes the condition number of the tan function.
 
-The toolbox is based on macros.
-
-To get an overview of the functions in this module, use :
-
-help condnb_overview
-
 TODO
 ----
 
- * TODO : use apifun
+ * ?
 
 Author
 ----

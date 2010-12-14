@@ -8,12 +8,9 @@ mode(1)
 //
 
 // Show that sin can be ill-conditionned
-function [c,y] = sincond (x)
-// Condition number of the sin function
-y = sin(x)
-c = abs(x.*cos(x)) ./ abs(y)
-endfunction
 [ c , y ] = condnb_condnum ( sin , 1.e-100 )         // c~1
+// Compare with exact formula :
+condnb_sincond(1.e-100)
 [ c , y ] = condnb_condnum ( sin , 0 )               // c = nan
 [ c , y ] = condnb_condnum ( sin , 3.14159 )         // c ~10^6
 [ c , y ] = condnb_condnum ( sin , 3.141592653 )     // c ~10^9
@@ -23,26 +20,19 @@ endfunction
 halt()   // Press return to continue
  
 // An ill-conditionned case for the sum.
-function [c,y] = sumcond(x)
-// Condition number of the sum function
-y = sum(x)
-c = sum(abs(x)) / abs(y)
-endfunction
 xl = 10^(1:15);
 x = [-xl xl+0.1];
 yExpected = 1.5
-cExpected = sumcond(x) // c~10^15
 [ c , y ] = condnb_condnum ( sum , x )
+// Compare with exact formula :
+cExpected = condnb_sumcond(x) // c~10^15
 halt()   // Press return to continue
  
-// Check various orders for the sqrt function.
-function [c,y] = sqrtcond(x)
-// Condition number of the sqrt function
-y = sum(x)
-c = 1/2
-endfunction
+// Check various finite difference orders for the sqrt function.
 // The condition number is 0.5.
 cc = condnb_condnum ( sqrt , 1 , 1 )
+// Compare with exact formula :
+cc = condnb_sqrtcond ( 1 )
 cc = condnb_condnum ( sqrt , 1 , 2 )
 cc = condnb_condnum ( sqrt , 1 , 4 )
 cc = condnb_condnum ( sqrt , 1 , 6 )
@@ -52,8 +42,7 @@ order = [1 2 4 6];
 for k = 1:4
 cc = condnb_condnum ( sqrt , x , order(k) );
 ce = sqrtcond ( x );
-d = condnb_computedigits(cc,ce);
-disp([order(k) cc ce d])
+disp([order(k) cc ce])
 end
 halt()   // Press return to continue
  

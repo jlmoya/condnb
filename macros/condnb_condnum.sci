@@ -23,18 +23,31 @@ function [ c , y ] = condnb_condnum ( varargin )
   //   y : the computed value of f at point x
   //
   // Description
-  //   Computes the condition number by using an order one finite difference formula.
+  //   Computes the condition number by using a finite difference formula.
   //
   //   Any optional input argument equal to the empty matrix is replaced by its default value.
   //
+    //   The header of the function f must be
+    //   <programlisting>
+    //     y=f(x)
+    //   </programlisting>
+    //   where x is the current point and y is the function value.
+    //
+    // It might happen that the function requires additionnal arguments to be evaluated.
+    // In this case, we can use the following feature.
+    // The function f can also be the list (fun,a1,a2,...).
+    // In this case fun, the first element in the list, must have the header:
+    //   <programlisting>
+    //     y = fun ( x , a1 , a2 , ... )
+    //   </programlisting>
+    // where the input arguments a1, a2, ...
+    // will be automatically be appended at the end of the calling sequence.
+  //
   // Examples
   //   // Show that sin can be ill-conditionned
-  //   function [c,y] = sincond (x)
-  //     // Condition number of the sin function
-  //     y = sin(x)
-  //     c = abs(x.*cos(x)) ./ abs(y)
-  //   endfunction
   //   [ c , y ] = condnb_condnum ( sin , 1.e-100 )         // c~1
+  //   // Compare with exact formula :
+  //   condnb_sincond(1.e-100)
   //   [ c , y ] = condnb_condnum ( sin , 0 )               // c = nan
   //   [ c , y ] = condnb_condnum ( sin , 3.14159 )         // c ~10^6
   //   [ c , y ] = condnb_condnum ( sin , 3.141592653 )     // c ~10^9
@@ -43,25 +56,18 @@ function [ c , y ] = condnb_condnum ( varargin )
   //   [ c , y ] = condnb_condnum ( sin , 1.000000357564167061e5 ) // c ~10^16
   //
   //   // An ill-conditionned case for the sum.
-  //   function [c,y] = sumcond(x)
-  //     // Condition number of the sum function
-  //     y = sum(x)
-  //     c = sum(abs(x)) / abs(y)
-  //   endfunction
   //   xl = 10^(1:15);
   //   x = [-xl xl+0.1];
   //   yExpected = 1.5
-  //   cExpected = sumcond(x) // c~10^15
   //   [ c , y ] = condnb_condnum ( sum , x )
+  //   // Compare with exact formula :
+  //   cExpected = condnb_sumcond(x) // c~10^15
   //
-  //   // Check various orders for the sqrt function.
-  //   function [c,y] = sqrtcond(x)
-  //     // Condition number of the sqrt function
-  //     y = sum(x)
-  //     c = 1/2
-  //   endfunction
+  //   // Check various finite difference orders for the sqrt function.
   //   // The condition number is 0.5.
   //   cc = condnb_condnum ( sqrt , 1 , 1 )
+  //   // Compare with exact formula :
+  //   cc = condnb_sqrtcond ( 1 )
   //   cc = condnb_condnum ( sqrt , 1 , 2 )
   //   cc = condnb_condnum ( sqrt , 1 , 4 )
   //   cc = condnb_condnum ( sqrt , 1 , 6 )
@@ -71,8 +77,7 @@ function [ c , y ] = condnb_condnum ( varargin )
   //   for k = 1:4
   //     cc = condnb_condnum ( sqrt , x , order(k) );
   //     ce = sqrtcond ( x );
-  //     d = condnb_computedigits(cc,ce);
-  //     disp([order(k) cc ce d])
+  //     disp([order(k) cc ce])
   //   end
   //
   // // Use default order, but configure h
@@ -85,55 +90,30 @@ function [ c , y ] = condnb_condnum ( varargin )
   // Authors
   //   Michael Baudin, Digiteo, 2010
   //
-  [lhs,rhs]=argn()
-  if ( and ( rhs <> [2 3 4] ) ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected number of input arguments : %d provided while %d to %d are expected.") , "condnb_condnum" , rhs , 2 , 4 )
-    error(errmsg)
-  end
+
+  [lhs, rhs] = argn()
+  apifun_checkrhs ( "condnb_condnum" , rhs , 2:4 )
+  apifun_checklhs ( "condnb_condnum" , lhs , 0:2 )
   //
   // Get arguments
   __condnb_condnum_f = varargin ( 1 )
   x = varargin ( 2 )
-  //
   order = argindefault ( rhs , varargin , 3 , 2 )
   h = argindefault ( rhs , varargin , 4 , [] )
   hflag = ( h <> [] )
   //
-  // Check types of variables
-  if ( and ( typeof(__condnb_condnum_f) <> [ "function" "fptr" "list" ] ) ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "condnb_condnum" , 1 , "f" , typeof(__condnb_condnum_f) , "function" )
-    error(errmsg)
-  end
-  if ( typeof(x) <> "constant" ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "condnb_condnum" , 2 , "x" , typeof(x) , "constant" )
-    error(errmsg)
-  end
-  if ( typeof(order) <> "constant" ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "condnb_condnum" , 3 , "order" , typeof(order) , "constant" )
-    error(errmsg)
-  end
-  if ( hflag ) then
-  if ( typeof(h) <> "constant" ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected type of input argument #%d : variable %s has type %s while %s is expected.") , "condnb_condnum" , 4 , "h" , typeof(h) , "constant" )
-    error(errmsg)
-  end
-  end
+  // Check types
+  apifun_checktype ( "condnb_condnum" , __condnb_condnum_f , "f" , 1 , [ "function" "fptr" "list" ] )
+  apifun_checktype ( "condnb_condnum" , x , "x" , 2 , "constant" )
+  apifun_checktype ( "condnb_condnum" , order , "order" , 3 , "constant" )
+  apifun_checktype ( "condnb_condnum" , h , "h" , 4 , "constant" )
   //
-  // Check size of variables
-  if ( size(x,"r") <> 1 & size(x,"c")  <> 1 ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected size of input argument #%d : variable %s has size [%d,%d] while a vector is expected.") , "condnb_condnum" , 2 , "x" , size(x,"r") , size(x,"c") )
-    error(errmsg)
-  end
-  if ( size ( order , "*" )  <> 1 ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected size of input argument #%d : variable %s has size %d while %d is expected.") , "condnb_condnum" , 3 , "order" , size(order,"*") , 1 )
-    error(errmsg)
-  end
+  // Check size
+  apifun_checkvector ( "condnb_condnum" , x , "x" , 2 , size(x,"*") )
+  apifun_checkscalar ( "condnb_condnum" , order , "order" , 3 )
   //
-  // Check content of variables
-  if ( and ( order <> [1 2 4 6] ) ) then
-    errmsg = sprintf ( gettext ( "%s: Unexpected content %s of input argument #%d: %s.") , "condnb_condnum" , string(order) , 3 , "order" )
-    error(errmsg)
-  end
+  // Check content
+  apifun_checkoption ( "condnb_condnum" , order , "order" , 3 , [1 2 4 6] )
   //
   // Make x a column vector
   x = x(:)
@@ -179,7 +159,8 @@ endfunction
 function y = condnb_condnum_evalf ( __condnb_condnum_f , x )
   // Evaluates the function at point x.
   // The function can be a "function" or "fptr" : directly call it.
-  // If the function is a list (type=15), the first element is the function, the remaining items are the arguments.
+  // If the function is a list (type=15), the first element is the function, 
+  // the remaining items are the arguments.
   if ( type(__condnb_condnum_f) == 15 ) then
     __condnb_condnum_f_f = __condnb_condnum_f ( 1 )
     y = __condnb_condnum_f_f ( x , __condnb_condnum_f(2:$) )
@@ -190,7 +171,8 @@ endfunction
 
 function jac = condnb_condnum_firstder ( __condnb_condnum_f , x , order , h )
   // Computes the first derivative (Jacobian matrix) by a finite difference formula
-  // http://reference.wolfram.com/mathematica/tutorial/NDSolvePDE.html#c:4 (Reference for order = 6)
+  // http://reference.wolfram.com/mathematica/tutorial/NDSolvePDE.html#c:4 
+  // (Reference for order = 6)
   if ( order == 1 ) then
     fx = condnb_condnum_evalf ( __condnb_condnum_f , x )
     fxp = condnb_condnum_evalf ( __condnb_condnum_f , x+h )
