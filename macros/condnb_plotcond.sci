@@ -6,15 +6,15 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function h = condnb_plotcond ( funname , x )
+function condnb_plotcond ( funname , x )
   // Plots the condition number of a function.
   // 
   // Calling Sequence
-  //   h = condnb_plotcond ( funname )
+  //   condnb_plotcond ( funname , x )
   // 
   // Parameters
-  //   funname : a 1-by-1, matrix of strings, the function name
-  //   h : the graphics handle
+  //   funname : a 1-by-1 matrix of strings, the function name.
+  //   x : a m-by-1 or 1-by-m matrix of doubles, the x values.
   // 
   // Description
   // Plots the condition number of the function with the function itself.
@@ -25,20 +25,25 @@ function h = condnb_plotcond ( funname , x )
   // Examples
   //  // The values of atan and its condition are regular:
   //  // use a regular scale.
+  //  scf();
   //  condnb_plotcond ( "atan" , linspace(-1,1,1000) );
   // 
   //  // The condition values of acos are positive and of very different magnitudes :
   //  // automatically switches to log scale.
+  //  scf();
   //  condnb_plotcond ( "acos" , linspace(-1,1,1000) );
+  //  scf();
   //  condnb_plotcond ( "sin" , linspace(-4,4,1000) );
   //
   //  // The exp values are positive and of very different magnitudes :
   //  // automatically switches to log scale.
+  //  scf();
   //  condnb_plotcond ( "exp" , linspace(-7e2,7.e2,1000) );
   //
   //  // The values of the condition number are very close to zero, 
   //  // but we keep the regular scale, as low condition numbers 
   //  // are of no interest for us.
+  //  scf();
   //  condnb_plotcond ( "erf" , linspace(-6,6,1000) );
   //
   // Authors
@@ -51,7 +56,7 @@ function h = condnb_plotcond ( funname , x )
     error(errmsg)
   end
   //
-  h = scf()
+  h = gcf()
   subplot(2,1,1)
   // Plot f
   instr = "plot(x,"+funname+")"

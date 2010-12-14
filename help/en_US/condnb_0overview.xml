@@ -19,7 +19,7 @@
 
   <refnamediv>
     <refname>Condition Overview</refname>
-    <refpurpose>Computes the condition number of various functions.</refpurpose>
+    <refpurpose>Condition Overview</refpurpose>
   </refnamediv>
 
 
@@ -99,6 +99,64 @@
   </refsection>
 
   <refsection>
+    <title>Quick start</title>
+
+    <para>
+    In general, we do not provide the exact condition number of a function. 
+    In this case, we may use the <literal>condnb_condnum</literal> function, which uses finite differences to
+    estimate it. 
+    In the following example, we compute the condition number of the sin function. 
+    </para>
+
+   <programlisting role="example"><![CDATA[
+[ c , y ] = condnb_condnum ( sin , 1.e-100 )         // c~1
+[ c , y ] = condnb_condnum ( sin , 3.14159 )         // c ~10^6
+[ c , y ] = condnb_condnum ( sin , 3.141592653 )     // c ~10^9
+[ c , y ] = condnb_condnum ( sin , 3.1415926535898 ) // c ~10^14
+[ c , y ] = condnb_condnum ( sin , %pi )             // c ~10^16
+   ]]></programlisting>
+
+    <para>
+    The <literal>condnb_sincond</literal> function provides the exact condition number of the 
+    sin function.
+    In the following example, we compute the condition number of the sin function
+    for various values of x.
+    </para>
+
+   <programlisting role="example"><![CDATA[
+[ c , y ] = condnb_sincond ( 1.e-100 )         // c~1
+[ c , y ] = condnb_sincond ( 3.14159 )         // c ~10^6
+[ c , y ] = condnb_sincond ( 3.141592653 )     // c ~10^9
+[ c , y ] = condnb_sincond ( 3.1415926535898 ) // c ~10^14
+[ c , y ] = condnb_sincond ( %pi )             // c ~10^16
+   ]]></programlisting>
+
+    <para>
+    The condition number of a function may evolve wildly while the input 
+    argument <literal>x</literal> varies in its definition range. 
+    In order to analyse the global behavior of the condition number, we may be interested
+    by plotting the function value and compare with the condition number in a given interval.
+    The condition values of acos are positive and of very different magnitudes :
+    automatically switches to log scale.
+    </para>
+
+   <programlisting role="example"><![CDATA[
+   scf();
+   condnb_plotcond ( "acos" , linspace(-1,1,1000) );
+   ]]></programlisting>
+   
+   <para>
+   This produces the following output.
+   </para>
+
+   <para>
+   <imagedata fileref="../images/acoscond.png" />
+   </para>
+
+  </refsection>
+
+
+  <refsection>
     <title>Condition of Normal Standard Distribution Function</title>
 
     <para>
@@ -106,8 +164,11 @@
     distribution function and its inverse.
     </para>
 
+    <para>
+    Condition number of Inverse normal standard distribution function / p
+    </para>
+
    <programlisting role="example"><![CDATA[
-// Condition number of Inverse normal standard distribution function / p
 function x = myinvnorstd ( p )
   mu = zeros(p)
   std = ones(p)
@@ -122,12 +183,18 @@ h = scf();
 plot(p,c)
 h.children.log_flags="nln";
 xtitle("Conditionning of Inverse Normal Standard","p","Condition Number");
+   ]]></programlisting>
 
-// Condition number of Inverse normal standard distribution function / q
-// Notice that, when the function is ill-conditionned for p close to 1, 
-// then it is well conditionned with respect to q, which is close to 0.
-// The only unavoidable ill-conditionned point is p~q~0.5, since both 
-// p and q make the function ill-conditionned.
+
+    <para>
+    Condition number of Inverse normal standard distribution function / q
+    Notice that, when the function is ill-conditionned for p close to 1,
+    then it is well conditionned with respect to q, which is close to 0.
+    The only unavoidable ill-conditionned point is p~q~0.5, since both
+    p and q make the function ill-conditionned.
+    </para>
+
+   <programlisting role="example"><![CDATA[
 function x = myinvnorstdq ( q )
   mu = zeros(q)
   std = ones(q)
@@ -142,12 +209,25 @@ h = scf();
 plot(q,c)
 h.children.log_flags="nln";
 xtitle("Conditionning of Inverse Normal Standard","q","Condition Number");
+   ]]></programlisting>
 
-// Condition number of normal standard distribution function / p.
-// Notice that the standard normal CDF is equal to zero as soon as x<-40.
-// The condition number is never greater than 1.e4, which is not 
-// very large, but should be noticed in accuracy tests.
-// The symetric behaviour will be observed with respect to q.
+    <para>
+    The previous script produces the following plot.
+    </para>
+
+   <para>
+   <imagedata fileref="../images/invnorstdp.png" />
+   </para>
+
+    <para>
+    Condition number of normal standard distribution function / p.
+    Notice that the standard normal CDF is equal to zero as soon as x is smaller than -40.
+    The condition number is never greater than 1.e4, which is not
+    very large, but should be noticed in accuracy tests.
+    The symetric behaviour will be observed with respect to q.
+    </para>
+
+   <programlisting role="example"><![CDATA[
 function p = mynorstd ( x )
   mu = zeros(x)
   std = ones(x)
@@ -167,6 +247,14 @@ xtitle("Conditionning of Normal Standard","x","Condition Number");
 h.children(1).y_location = "left";
 h.children(2).y_location = "left";
    ]]></programlisting>
+
+    <para>
+    The previous script produces the following plot.
+    </para>
+
+   <para>
+   <imagedata fileref="../images/norstdcond.png" />
+   </para>
 
   </refsection>
 

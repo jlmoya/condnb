@@ -10,14 +10,20 @@
 
 // The values of atan and its condition are regular on a smaller range:
 // use a regular scale.
+scf();
 condnb_plotcond ( "atan" , linspace(-1,1,1000) );
+scf();
+condnb_plotcond ( "atan" , linspace(-1,1,1000)' );
 
 // The condition values of acos are positive and of very different magnitudes :
 // automatically switches to log scale.
+scf();
 condnb_plotcond ( "acos" , linspace(-1,1,1000) );
+scf();
 condnb_plotcond ( "sin" , linspace(-4,4,1000) );
 
 // The exp values are positive and of very different magnitudes :
 // automatically switches to log scale.
+scf();
 condnb_plotcond ( "exp" , linspace(-7e2,7.e2,1000) );
 

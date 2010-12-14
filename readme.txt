@@ -12,10 +12,10 @@ Features
 --------
 
 The following is a list of the current functions :
+ * condnb_condnum : Computes the empirical condition number of the function f at point x.
  * condnb_acoscond : Computes the condition number of the acos function.
  * condnb_asincond : Computes the condition number of the asin function.
  * condnb_atancond : Computes the condition number of the atan function.
- * condnb_condnum : Computes the empirical condition number of the function f at point x.
  * condnb_coscond : Computes the condition number of the cos function.
  * condnb_erfcond : Computes the condition number of the erf function.
  * condnb_erfinvcond : Computes the condition number of the erfinv function.
