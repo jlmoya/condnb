@@ -142,7 +142,7 @@
 
    <programlisting role="example"><![CDATA[
    scf();
-   condnb_plotcond ( "acos" , linspace(-1,1,1000) );
+   condnb_plotcond ( condnb_acoscond , linspace(-1,1,1000) );
    ]]></programlisting>
    
    <para>
