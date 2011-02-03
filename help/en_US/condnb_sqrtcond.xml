@@ -55,6 +55,9 @@ c(x) = 1/2
 </latex>
    </para>
    <para>
+condnb_plotcond ( condnb_sqrtcond , linspace(1,1.e10,1000) );
+   </para>
+   <para>
 </para>
 </refsection>
 

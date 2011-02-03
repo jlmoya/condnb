@@ -39,7 +39,7 @@ function [c,y] = condnb_acoscond ( x )
   //  condnb_acoscond ( 1 )  // %inf
   //  condnb_acoscond ( 0 )  // 0
   //
-  //  condnb_plotcond ( "acos" , linspace(-1,1,1000) );
+  //  condnb_plotcond ( condnb_acoscond , linspace(-1,1,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

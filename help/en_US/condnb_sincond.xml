@@ -74,7 +74,7 @@ c = condnb_sincond ( 0 ) // c = 1
 // XCAS : evalf(sin(245850922/78256779),50)
 expected = 0.781793661990754354001e-16
 
-condnb_plotcond ( "sin" , linspace(-4,4,1000) );
+condnb_plotcond ( condnb_sincond , linspace(-4,4,1000) );
 
    ]]></programlisting>
 </refsection>

@@ -41,7 +41,7 @@ function [c,y] = condnb_sincond ( x )
   //  // XCAS : evalf(sin(245850922/78256779),50)
   //  expected = 0.781793661990754354001e-16
   //
-  //  condnb_plotcond ( "sin" , linspace(-4,4,1000) );
+  //  condnb_plotcond ( condnb_sincond , linspace(-4,4,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

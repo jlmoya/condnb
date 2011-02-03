@@ -34,7 +34,7 @@ function [c,y] = condnb_expcond ( x )
   //  [c,y] = condnb_expcond ( 1 )
   //  [c,y] = condnb_expcond ( 1.e2 )
   //
-  //  condnb_plotcond ( "exp" , linspace(-7e2,7.e2,1000) );
+  //  condnb_plotcond ( condnb_expcond , linspace(-7e2,7.e2,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

@@ -19,7 +19,7 @@ halt()   // Press return to continue
 condnb_asincond ( [0 0.1 0.2 0.5] )
 halt()   // Press return to continue
  
-condnb_plotcond ( "asin" , linspace(-1,1,1000) );
+condnb_plotcond ( condnb_asincond , linspace(-1,1,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

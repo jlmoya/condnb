@@ -12,7 +12,7 @@ mode(1)
 [c,y] = condnb_erfinvcond ( 1.e2 )
 halt()   // Press return to continue
  
-condnb_plotcond ( "erfinv" , linspace(-1,1,1000) );
+condnb_plotcond ( condnb_erfinvcond , linspace(-1,1,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

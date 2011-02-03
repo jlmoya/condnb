@@ -101,7 +101,7 @@ function condnb_plotcond ( __plotcond_funccbck__ , x )
 
     [lhs, rhs] = argn()
     apifun_checkrhs ( "condnb_plotcond" , rhs , 2:2 )
-    apifun_checklhs ( "condnb_plotcond" , lhs , 0:2 )
+    apifun_checklhs ( "condnb_plotcond" , lhs , 0:1 )
     //
     // Check type
     apifun_checktype ( "condnb_plotcond" , __plotcond_funccbck__ , "f" , 1 , [ "function" "fptr" "list" ] )

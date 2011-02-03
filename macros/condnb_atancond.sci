@@ -32,7 +32,7 @@ function [c,y] = condnb_atancond ( x )
   //  [c,y] = condnb_atancond ( 0 )        // c=1
   //  [c,y] = condnb_atancond ( 0.5 )      // c~1
   //
-  //  condnb_plotcond ( "atan" , linspace(-10,10,1000) );
+  //  condnb_plotcond ( condnb_atancond , linspace(-10,10,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

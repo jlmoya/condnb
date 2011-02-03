@@ -31,13 +31,7 @@ function [c,y] = condnb_logcond ( x )
   //  [c,y] = condnb_logcond ( 2 )
   //  [c,y] = condnb_logcond ( 1 )
   //
-  //  // Plot the condition number of log, for positive values.
-  //  h = scf();
-  //  x = linspace(1.e-10,10,1000);
-  //  c = condnb_logcond ( x );
-  //  plot(x,c)
-  //  // Turn on log-scale
-  //  h.children.log_flags = "nln"
+  //  condnb_plotcond ( condnb_logcond , linspace(1.e-10,10,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

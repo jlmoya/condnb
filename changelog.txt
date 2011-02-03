@@ -1,5 +1,8 @@
 changelog of the Condition Number Toolbox
 
+condnb (0.2)
+    * Fixed ticket #260: the plot example in acos did not work.
+
 condnb (0.1)
     * Created module from functions in the assert module.
     * Added unit tests for exp, log, pow and sqrt.

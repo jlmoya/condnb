@@ -15,7 +15,7 @@ condnb_acoscond ( 1 )  // %inf
 condnb_acoscond ( 0 )  // 0
 halt()   // Press return to continue
  
-condnb_plotcond ( "acos" , linspace(-1,1,1000) );
+condnb_plotcond ( condnb_acoscond , linspace(-1,1,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

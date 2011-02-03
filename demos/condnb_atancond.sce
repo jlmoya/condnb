@@ -11,7 +11,7 @@ mode(1)
 [c,y] = condnb_atancond ( 0.5 )      // c~1
 halt()   // Press return to continue
  
-condnb_plotcond ( "atan" , linspace(-10,10,1000) );
+condnb_plotcond ( condnb_atancond , linspace(-10,10,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

@@ -75,7 +75,7 @@ c(x) = \left| \frac{x}{\sqrt{1-x^2}\arcsin(x)} \right|
 // Vectorized call
 condnb_asincond ( [0 0.1 0.2 0.5] )
 
-condnb_plotcond ( "asin" , linspace(-1,1,1000) );
+condnb_plotcond ( condnb_asincond , linspace(-1,1,1000) );
 
    ]]></programlisting>
 </refsection>

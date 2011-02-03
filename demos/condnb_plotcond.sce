@@ -50,7 +50,6 @@ end
 endfunction
 h=scf();
 condnb_plotcond ( myinvnorstdcond , linspace(1e-5,1-1e-5,1000) );
-h.children(1).log_flags="nln";
 halt()   // Press return to continue
  
 // A case where we plot a customized condition number function,
@@ -68,7 +67,6 @@ end
 endfunction
 h=scf();
 condnb_plotcond ( list(myinvnorcond,1,2) , linspace(1e-5,1-1e-5,1000) );
-h.children(1).log_flags="nln";
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

@@ -13,7 +13,7 @@ mode(1)
 [c,y] = condnb_tancond ( %pi )
 halt()   // Press return to continue
  
-condnb_plotcond ( "tan" , linspace(-4,4,1000) );
+condnb_plotcond ( condnb_tancond , linspace(-4,4,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

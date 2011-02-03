@@ -35,7 +35,7 @@ function [c,y] = condnb_coscond ( x )
   //  [c,y] = condnb_coscond ( 1 ) // ~1
   //  [c,y] = condnb_coscond ( %pi/2 ) // ~10^16
   //
-  //  condnb_plotcond ( "cos" , linspace(-4,4,1000) );
+  //  condnb_plotcond ( condnb_coscond , linspace(-4,4,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

@@ -38,7 +38,7 @@ function [c,y] = condnb_tancond ( x )
   //  [c,y] = condnb_tancond ( %pi/2 )
   //  [c,y] = condnb_tancond ( %pi )
   //
-  //  condnb_plotcond ( "tan" , linspace(-4,4,1000) );
+  //  condnb_plotcond ( condnb_tancond , linspace(-4,4,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

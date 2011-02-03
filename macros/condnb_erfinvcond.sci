@@ -44,7 +44,7 @@ function [c,y] = condnb_erfinvcond ( x )
   //  [c,y] = condnb_erfinvcond ( 0.5 )
   //  [c,y] = condnb_erfinvcond ( 1.e2 )
   //
-  //  condnb_plotcond ( "erfinv" , linspace(-1,1,1000) );
+  //  condnb_plotcond ( condnb_erfinvcond , linspace(-1,1,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

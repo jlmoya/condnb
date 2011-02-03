@@ -76,7 +76,7 @@ f(x) = \mbox{erf}(x)
 [c,y] = condnb_erfcond ( 1.e2 )
 [c,y] = condnb_erfcond ( 0 )
 
-condnb_plotcond ( "erf" , linspace(-6,6,1000) );
+condnb_plotcond ( condnb_erfcond , linspace(-6,6,1000) );
 
    ]]></programlisting>
 </refsection>

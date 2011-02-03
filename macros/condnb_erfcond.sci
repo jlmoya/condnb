@@ -41,7 +41,7 @@ function [c,y] = condnb_erfcond ( x )
   //  [c,y] = condnb_erfcond ( 1.e2 )
   //  [c,y] = condnb_erfcond ( 0 )
   //
-  //  condnb_plotcond ( "erf" , linspace(-6,6,1000) );
+  //  condnb_plotcond ( condnb_erfcond , linspace(-6,6,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

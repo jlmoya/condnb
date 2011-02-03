@@ -11,13 +11,7 @@ mode(1)
 [c,y] = condnb_logcond ( 1 )
 halt()   // Press return to continue
  
-// Plot the condition number of log, for positive values.
-h = scf();
-x = linspace(1.e-10,10,1000);
-c = condnb_logcond ( x );
-plot(x,c)
-// Turn on log-scale
-h.children.log_flags = "nln"
+condnb_plotcond ( condnb_logcond , linspace(1.e-10,10,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

@@ -42,7 +42,7 @@ function [c,y] = condnb_asincond ( x )
   //  // Vectorized call
   //  condnb_asincond ( [0 0.1 0.2 0.5] )
   //
-  //  condnb_plotcond ( "asin" , linspace(-1,1,1000) );
+  //  condnb_plotcond ( condnb_asincond , linspace(-1,1,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

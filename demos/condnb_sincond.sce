@@ -18,7 +18,7 @@ halt()   // Press return to continue
 expected = 0.781793661990754354001e-16
 halt()   // Press return to continue
  
-condnb_plotcond ( "sin" , linspace(-4,4,1000) );
+condnb_plotcond ( condnb_sincond , linspace(-4,4,1000) );
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//
