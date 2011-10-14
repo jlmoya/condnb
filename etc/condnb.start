@@ -53,12 +53,13 @@ function root_tlbx = loadcondnblib ()
 
     // add demos
     // =============================================================================
-
+    if ( %f ) then
     if or(getscilabmode() == ["NW";"STD"]) then
         mprintf("\tLoad demos\n");
         demoscript = TOOLBOX_NAME + ".dem.gateway.sce"
         pathdemos = pathconvert(fullfile(root_tlbx,"demos",demoscript),%f,%t);
         add_demo(TOOLBOX_TITLE,pathdemos);
+    end
     end
 
     // =============================================================================
@@ -67,7 +68,7 @@ function root_tlbx = loadcondnblib ()
     // A Welcome message.
 
     mprintf("\tType ""help condnb_overview"" for quick start.\n");
-    mprintf("\tType ""demo_gui()"" and search for "+TOOLBOX_TITLE+" for Demonstrations.\n");
+    //mprintf("\tType ""demo_gui()"" and search for "+TOOLBOX_TITLE+" for Demonstrations.\n");
 
     // =============================================================================
     // Create variables at level #0
