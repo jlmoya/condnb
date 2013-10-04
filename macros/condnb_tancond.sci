@@ -22,8 +22,7 @@ function [c,y] = condnb_tancond ( x )
   // The tan function has a large condition number if 
   //   <itemizedlist>
   //   <listitem>x is large,</listitem>
-  //   <listitem>x is an integer multiple of pi (where sin(x)=0),</listitem>
-  //   <listitem>x-pi/2 is an integer multiple of pi (where cos(x)=0).</listitem>
+  //   <listitem>x=k*pi/2, where k is a nonzero integer.</listitem>
   //   </itemizedlist>
   //
   //<latex>
@@ -56,7 +55,7 @@ function [c,y] = condnb_tancond ( x )
   y = tan(x)
   c = zeros(x)
   k = find(x<>0)
-  c(k) = abs(x(k)) ./ abs(cos(x(k)).^2.*y(k))
+  c(k) = abs(x(k)) ./ abs((cos(x(k)).^2).*y(k))
   k = find(x==0)
   c(k) = 1
 endfunction

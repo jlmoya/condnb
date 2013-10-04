@@ -22,7 +22,7 @@ function [c,y] = condnb_sincond ( x )
   // The sin function has a large condition number if 
   //   <itemizedlist>
   //   <listitem>x is large,</listitem>
-  //   <listitem>x is an integer multiple of pi (where sin(x)=0).</listitem>
+  //   <listitem>x is a nonzero integer multiple of pi (where sin(x)=0).</listitem>
   //   </itemizedlist>
   //
   //<latex>

@@ -1,5 +1,8 @@
 changelog of the Condition Number Toolbox
 
+condnb (not released yet)
+    * Fixed bug in condnb_tancond.
+
 condnb (0.2)
     * Fixed ticket #260: the plot example in acos did not work.
 

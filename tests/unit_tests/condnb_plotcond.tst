@@ -10,24 +10,30 @@
 
 // The values of atan and its condition are regular on a smaller range:
 // use a regular scale.
-scf();
+h=scf();
 condnb_plotcond ( condnb_atancond , linspace(-1,1,1000) );
-scf();
+delete(h)
+h=scf();
 condnb_plotcond ( condnb_atancond , linspace(-1,1,1000)' );
+delete(h)
 
 // The condition values of acos are positive and of very different magnitudes :
 // automatically switches to log scale.
-scf();
+h=scf();
 condnb_plotcond ( condnb_acoscond , linspace(-1,1,1000) );
-scf();
+delete(h)
+h=scf();
 condnb_plotcond ( condnb_sincond , linspace(-4,4,1000) );
+delete(h)
 
 // The exp values are positive and of very different magnitudes :
 // automatically switches to log scale.
-scf();
+h=scf();
 condnb_plotcond ( condnb_expcond , linspace(-7e2,7.e2,1000) );
+delete(h)
 //
 // A case where we plot a customized condition number function.
+stacksize("max")
 function x=myinvnorstd(p)
   mu = zeros(p)
   std = ones(p)
@@ -42,8 +48,9 @@ function [c,x]=myinvnorstdcond(p)
   end
 endfunction
 h=scf();
-condnb_plotcond ( myinvnorstdcond , linspace(1e-5,1-1e-5,1000) );
+condnb_plotcond ( myinvnorstdcond , linspace(1e-5,1-1e-5,100) );
 h.children(1).log_flags="nln";
+delete(h)
 //
 // A case where we plot a customized condition number function, 
 // which needs additionnal arguments.
@@ -59,6 +66,7 @@ function [c,x]=myinvnorcond(p,mu,std)
   end
 endfunction
 h=scf();
-condnb_plotcond ( list(myinvnorcond,1,2) , linspace(1e-5,1-1e-5,1000) );
+condnb_plotcond ( list(myinvnorcond,1,2) , linspace(1e-5,1-1e-5,100) );
 h.children(1).log_flags="nln";
+delete(h)
 

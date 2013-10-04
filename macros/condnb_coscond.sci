@@ -22,7 +22,7 @@ function [c,y] = condnb_coscond ( x )
   // The cos function has a large condition number if 
   //   <itemizedlist>
   //   <listitem>x is large,</listitem>
-  //   <listitem>x-pi/2 is an integer multiple of pi (where cos(x)=0).</listitem>
+  //   <listitem>x=k*pi/2, where k is an odd integer (where cos(x)=0).</listitem>
   //   </itemizedlist>
   //
   //<latex>

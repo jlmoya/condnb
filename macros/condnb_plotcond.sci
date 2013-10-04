@@ -125,15 +125,14 @@ function condnb_plotcond ( __plotcond_funccbck__ , x )
     // Plot f
     plot(x,y)
     // Set title
-    xtitle("Function value","x","f(x)")
+    xtitle("Function Value & Condition Number","","f(x)")
     subplot(2,1,2)
     // Plot condition
     plot(x,c)
     // Set title
-    xtitle("Condition Number","x","Condition Number")
+    xtitle("","x","Condition Number")
     // Set log scale for the function, if possible and if necessary
-    y(find(y==0)) = [];
-    if ( find(y<0) == [] ) then
+    if ( find(y<=0) == [] ) then
         fmax = max(round(log10(y)))
         fmin = min(round(log10(y)))
         if ( fmax > fmin + 2 ) then
