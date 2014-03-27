@@ -45,8 +45,9 @@
    <title>Description</title>
    <para>
 Computes the condition number of the erf function.
-The erf function is always well conditionned, since its condition
-number is never greater than 1.
+   </para>
+   <para>
+The condition number is :
    </para>
    <para>
 <latex>
@@ -64,6 +65,10 @@ where
 f(x) = \mbox{erf}(x)
 \end{eqnarray}
 </latex>
+   </para>
+   <para>
+The erf function is always well conditionned, since its condition
+number is never greater than 1.
    </para>
    <para>
 </para>

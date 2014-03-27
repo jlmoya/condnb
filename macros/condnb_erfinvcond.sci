@@ -19,15 +19,12 @@ function [c,y] = condnb_erfinvcond ( x )
   // 
   // Description
   // Computes the condition number of the erfinv function.
-  // The erfinv function has a large condition number if 
-  //   <itemizedlist>
-  //   <listitem>x is close to 1,</listitem>
-  //   <listitem>x is close to -1.</listitem>
-  //   </itemizedlist>
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
-  //c(x) = \frac{\sqrt{\pi}}{2} \exp(y^2) \left| \frac{x}{f(x)} \right|
+  //c(x) = \frac{\sqrt{\pi}}{2} \exp(f(x)^2) \left| \frac{x}{f(x)} \right|
   //\end{eqnarray}
   //</latex>
   //
@@ -35,9 +32,15 @@ function [c,y] = condnb_erfinvcond ( x )
   //
   //<latex>
   //\begin{eqnarray}
-  //f(x) = \mbox{erfinv}(x)
+  //f(x)=\mbox{erfinv}(x).
   //\end{eqnarray}
   //</latex>
+  //
+  // The erfinv function has a large condition number if 
+  //   <itemizedlist>
+  //   <listitem>x is close to 1,</listitem>
+  //   <listitem>x is close to -1.</listitem>
+  //   </itemizedlist>
   // 
   // Examples
   //  [c,y] = condnb_erfinvcond ( 0 ) // 1

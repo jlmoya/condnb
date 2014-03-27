@@ -19,17 +19,20 @@ function [c,y] = condnb_sincond ( x )
   // 
   // Description
   // Computes the condition number of the sin function.
-  // The sin function has a large condition number if 
-  //   <itemizedlist>
-  //   <listitem>x is large,</listitem>
-  //   <listitem>x is a nonzero integer multiple of pi (where sin(x)=0).</listitem>
-  //   </itemizedlist>
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = \left| \frac{x \cos(x)}{\sin(x)} \right|
   //\end{eqnarray}
   //</latex>
+  // 
+  // The sin function has a large condition number if 
+  //   <itemizedlist>
+  //   <listitem>x is large,</listitem>
+  //   <listitem>x is a nonzero integer multiple of pi (where sin(x)=0).</listitem>
+  //   </itemizedlist>
   // 
   // Examples
   //  [c,y] = condnb_sincond ( 1 )

@@ -19,14 +19,17 @@ function [c,y] = condnb_atancond ( x )
   // 
   // Description
   // Computes the condition number of the atan function.
-  // The atan function is well conditionned: it always has a condition number
-  // lower than 1.
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = \left| \frac{x}{\sqrt{1+x^2}\arctan(x)} \right|
   //\end{eqnarray}
   //</latex>
+  // 
+  // The atan function is well conditionned: it always has a condition number
+  // lower than 1.
   // 
   // Examples
   //  [c,y] = condnb_atancond ( 0 )        // c=1

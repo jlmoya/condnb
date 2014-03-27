@@ -45,11 +45,9 @@
    <title>Description</title>
    <para>
 Computes the condition number of the sin function.
-The sin function has a large condition number if
-<itemizedlist>
-<listitem>x is large,</listitem>
-<listitem>x is a nonzero integer multiple of pi (where sin(x)=0).</listitem>
-</itemizedlist>
+   </para>
+   <para>
+The condition number is :
    </para>
    <para>
 <latex>
@@ -57,6 +55,13 @@ The sin function has a large condition number if
 c(x) = \left| \frac{x \cos(x)}{\sin(x)} \right|
 \end{eqnarray}
 </latex>
+   </para>
+   <para>
+The sin function has a large condition number if
+<itemizedlist>
+<listitem>x is large,</listitem>
+<listitem>x is a nonzero integer multiple of pi (where sin(x)=0).</listitem>
+</itemizedlist>
    </para>
    <para>
 </para>

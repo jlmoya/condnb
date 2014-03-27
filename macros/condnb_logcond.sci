@@ -19,13 +19,16 @@ function [c,y] = condnb_logcond ( x )
   // 
   // Description
   // Computes the condition number of the exp function.
-  // This function is badly conditionned near x=1.
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = \frac{1}{|\log(x)|}
   //\end{eqnarray}
   //</latex>
+  // 
+  // This function is badly conditionned near x=1.
   // 
   // Examples
   //  [c,y] = condnb_logcond ( 2 )

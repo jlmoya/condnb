@@ -19,9 +19,8 @@ function [c,y] = condnb_sumcond ( x )
   // 
   // Description
   // Computes the condition number of the sum function.
-  // The sum function has a large condition number if 
-  // the sum is small, but the values are of opposite sign 
-  // and of very different magnitudes.
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
@@ -36,6 +35,10 @@ function [c,y] = condnb_sumcond ( x )
   //S(x) = \sum_{i=1,n} x_i 
   //\end{eqnarray}
   //</latex>
+  // 
+  // The sum function has a large condition number if 
+  // the sum is small, but the values are of opposite sign 
+  // and of very different magnitudes.
   // 
   // Examples
   //  // A badly conditionned sum, with inaccurate result

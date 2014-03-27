@@ -45,7 +45,9 @@
    <title>Description</title>
    <para>
 Computes the condition number of the square root function.
-This function has a good condition number.
+   </para>
+   <para>
+The condition number is :
    </para>
    <para>
 <latex>
@@ -55,7 +57,7 @@ c(x) = 1/2
 </latex>
    </para>
    <para>
-condnb_plotcond ( condnb_sqrtcond , linspace(1,1.e10,1000) );
+This function has a good condition number.
    </para>
    <para>
 </para>
@@ -65,6 +67,8 @@ condnb_plotcond ( condnb_sqrtcond , linspace(1,1.e10,1000) );
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
 [c,y] = condnb_sqrtcond ( 2 )
+
+condnb_plotcond ( condnb_sqrtcond , linspace(1,1.e10,1000) );
 
    ]]></programlisting>
 </refsection>

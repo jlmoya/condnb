@@ -19,17 +19,20 @@ function [c,y] = condnb_asincond ( x )
   // 
   // Description
   // Computes the condition number of the asin function.
-  // The asin function has a large condition number if 
-  //   <itemizedlist>
-  //   <listitem>x is close to 1,</listitem>
-  //   <listitem>x is close to -1.</listitem>
-  //   </itemizedlist>
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = \left| \frac{x}{\sqrt{1-x^2}\arcsin(x)} \right|
   //\end{eqnarray}
   //</latex>
+  // 
+  // The asin function has a large condition number if 
+  //   <itemizedlist>
+  //   <listitem>x is close to 1,</listitem>
+  //   <listitem>x is close to -1.</listitem>
+  //   </itemizedlist>
   // 
   // Examples
   //  [c,y] = condnb_asincond ( 0 )         // 1

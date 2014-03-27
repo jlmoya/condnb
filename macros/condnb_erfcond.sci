@@ -19,8 +19,8 @@ function [c,y] = condnb_erfcond ( x )
   // 
   // Description
   // Computes the condition number of the erf function.
-  // The erf function is always well conditionned, since its condition 
-  // number is never greater than 1.
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
@@ -35,6 +35,9 @@ function [c,y] = condnb_erfcond ( x )
   //f(x) = \mbox{erf}(x)
   //\end{eqnarray}
   //</latex>
+  // 
+  // The erf function is always well conditionned, since its condition 
+  // number is never greater than 1.
   // 
   // Examples
   //  [c,y] = condnb_erfcond ( 1 )

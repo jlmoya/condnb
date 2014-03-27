@@ -19,16 +19,19 @@ function [c,y] = condnb_expcond ( x )
   // 
   // Description
   // Computes the condition number of the exp function.
-  // The exp function grows so fast that it is equal to %inf
-  // whenever x > 800, and is equal to 0 whenever x < -800.
-  // This function has a not so bad condition number, since 
-  // it is never larger than 1.e2.
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = |x|
   //\end{eqnarray}
   //</latex>
+  // 
+  // The exp function grows so fast that it is equal to %inf
+  // whenever x > 800, and is equal to 0 whenever x < -800.
+  // This function has a not so bad condition number, since 
+  // it is never larger than 1.e2.
   // 
   // Examples
   //  [c,y] = condnb_expcond ( 1 )

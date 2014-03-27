@@ -47,7 +47,9 @@
    <title>Description</title>
    <para>
 Computes the condition number of the pow function.
-The pow function has a large condition number if a is large.
+   </para>
+   <para>
+The condition number is :
    </para>
    <para>
 <latex>
@@ -55,6 +57,9 @@ The pow function has a large condition number if a is large.
 c(x) = |a|
 \end{eqnarray}
 </latex>
+   </para>
+   <para>
+The pow function has a large condition number if a is large.
    </para>
    <para>
 </para>

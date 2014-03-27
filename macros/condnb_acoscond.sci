@@ -19,17 +19,20 @@ function [c,y] = condnb_acoscond ( x )
   // 
   // Description
   // Computes the condition number of the acos function.
-  // The acos function has a large condition number if 
-  //   <itemizedlist>
-  //   <listitem>x is close to 1,</listitem>
-  //   <listitem>x is close to -1,</listitem>
-  //   </itemizedlist>
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = \left| \frac{x}{\sqrt{1-x^2}\arccos(x)} \right|
   //\end{eqnarray}
   //</latex>
+  // 
+  // The acos function has a large condition number if 
+  //   <itemizedlist>
+  //   <listitem>x is close to 1,</listitem>
+  //   <listitem>x is close to -1,</listitem>
+  //   </itemizedlist>
   // 
   // Examples
   //  [c,y] = condnb_acoscond ( 0.5 )        // c~1

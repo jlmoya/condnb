@@ -20,13 +20,16 @@ function [c,y] = condnb_powcond ( x , a )
   // 
   // Description
   // Computes the condition number of the pow function.
-  // The pow function has a large condition number if a is large.
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = |a|
   //\end{eqnarray}
   //</latex>
+  // 
+  // The pow function has a large condition number if a is large.
   // 
   // Examples
   //  // Good condition

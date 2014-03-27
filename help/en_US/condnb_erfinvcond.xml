@@ -45,16 +45,14 @@
    <title>Description</title>
    <para>
 Computes the condition number of the erfinv function.
-The erfinv function has a large condition number if
-<itemizedlist>
-<listitem>x is close to 1,</listitem>
-<listitem>x is close to -1.</listitem>
-</itemizedlist>
+   </para>
+   <para>
+The condition number is :
    </para>
    <para>
 <latex>
 \begin{eqnarray}
-c(x) = \frac{\sqrt{\pi}}{2} \exp(y^2) \left| \frac{x}{f(x)} \right|
+c(x) = \frac{\sqrt{\pi}}{2} \exp(f(x)^2) \left| \frac{x}{f(x)} \right|
 \end{eqnarray}
 </latex>
    </para>
@@ -64,9 +62,16 @@ where
    <para>
 <latex>
 \begin{eqnarray}
-f(x) = \mbox{erfinv}(x)
+f(x)=\mbox{erfinv}(x).
 \end{eqnarray}
 </latex>
+   </para>
+   <para>
+The erfinv function has a large condition number if
+<itemizedlist>
+<listitem>x is close to 1,</listitem>
+<listitem>x is close to -1.</listitem>
+</itemizedlist>
    </para>
    <para>
 </para>

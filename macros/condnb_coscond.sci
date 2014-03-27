@@ -19,17 +19,20 @@ function [c,y] = condnb_coscond ( x )
   // 
   // Description
   // Computes the condition number of the cos function.
-  // The cos function has a large condition number if 
-  //   <itemizedlist>
-  //   <listitem>x is large,</listitem>
-  //   <listitem>x=k*pi/2, where k is an odd integer (where cos(x)=0).</listitem>
-  //   </itemizedlist>
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = \left| \frac{x \sin(x)}{\cos(x)} \right|
   //\end{eqnarray}
   //</latex>
+  // 
+  // The cos function has a large condition number if 
+  //   <itemizedlist>
+  //   <listitem>x is large,</listitem>
+  //   <listitem>x=k*pi/2, where k is an odd integer (where cos(x)=0).</listitem>
+  //   </itemizedlist>
   // 
   // Examples
   //  [c,y] = condnb_coscond ( 1 ) // ~1

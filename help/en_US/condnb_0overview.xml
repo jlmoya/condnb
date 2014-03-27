@@ -165,7 +165,8 @@
     </para>
 
     <para>
-    Condition number of Inverse normal standard distribution function / p
+    The following script analyses the condition number of the Inverse normal 
+    standard distribution function with respect to p.
     </para>
 
    <programlisting role="example"><![CDATA[
@@ -185,9 +186,7 @@ h.children.log_flags="nln";
 xtitle("Conditionning of Inverse Normal Standard","p","Condition Number");
    ]]></programlisting>
 
-
     <para>
-    Condition number of Inverse normal standard distribution function / q
     Notice that, when the function is ill-conditionned for p close to 1,
     then it is well conditionned with respect to q, which is close to 0.
     The only unavoidable ill-conditionned point is p~q~0.5, since both
@@ -220,7 +219,10 @@ xtitle("Conditionning of Inverse Normal Standard","q","Condition Number");
    </para>
 
     <para>
-    Condition number of normal standard distribution function / p.
+    Condition number of normal standard distribution function with respect to p.
+   </para>
+
+    <para>
     Notice that the standard normal CDF is equal to zero as soon as x is smaller than -40.
     The condition number is never greater than 1.e4, which is not
     very large, but should be noticed in accuracy tests.

@@ -19,18 +19,21 @@ function [c,y] = condnb_sqrtcond ( x )
   // 
   // Description
   // Computes the condition number of the square root function.
-  // This function has a good condition number.
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = 1/2
   //\end{eqnarray}
   //</latex>
-  //
-  //  condnb_plotcond ( condnb_sqrtcond , linspace(1,1.e10,1000) );
+  // 
+  // This function has a good condition number.
   // 
   // Examples
   //  [c,y] = condnb_sqrtcond ( 2 )
+  //
+  //  condnb_plotcond ( condnb_sqrtcond , linspace(1,1.e10,1000) );
   //
   // Authors
   // Michael Baudin, DIGITEO, 2010

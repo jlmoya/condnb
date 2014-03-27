@@ -19,17 +19,20 @@ function [c,y] = condnb_tancond ( x )
   // 
   // Description
   // Computes the condition number of the tan function.
-  // The tan function has a large condition number if 
-  //   <itemizedlist>
-  //   <listitem>x is large,</listitem>
-  //   <listitem>x=k*pi/2, where k is a nonzero integer.</listitem>
-  //   </itemizedlist>
+  //
+  // The condition number is :
   //
   //<latex>
   //\begin{eqnarray}
   //c(x) = \left| \frac{x}{\cos(x) \sin(x)} \right|
   //\end{eqnarray}
   //</latex>
+  // 
+  // The tan function has a large condition number if 
+  //   <itemizedlist>
+  //   <listitem>x is large,</listitem>
+  //   <listitem>x=k*pi/2, where k is a nonzero integer.</listitem>
+  //   </itemizedlist>
   // 
   // Examples
   //  [c,y] = condnb_tancond ( 1 )

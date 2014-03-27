@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * Copyright (C) 2014 - Michael Baudin
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab"
+          xml:id="condnb_tutorial"
+          xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>Tutorial</refname>
+  </refnamediv>
+
+  <refsection>
+    <title>Condition of Ln(Gamma(x))</title>
+
+    <para>
+Let fl(x) denote the floating point representation of x.
+For large values of x, Gamma(x) overflows. 
+More precisely, for x>~172, we have fl(Gamma(x))=INF.
+The ln(Gamma(x)) function allows to evaluate Gamma(x) for 
+larger values of x. 
+More precisely, for x>~1.e306, we have fl(ln(Gamma(x))=INF,
+which is much larger.
+    </para>
+
+    <para>
+The ln(Gamma(x)) function is ill conditionned for 
+x=1 and x=2. 
+This is because ln(Gamma(1))=ln(Gamma(2))=0, 
+and the derivative of the function is nonzero at these values 
+of x.
+    </para>
+
+    <para>
+    The following script analyses the condition number of the 
+    Ln(Gamma(x)) function.
+    </para>
+
+   <programlisting role="example"><![CDATA[
+function p = mynorstd ( x )
+  mu = zeros(x)
+  std = ones(x)
+  p=cdfnor("PQ",x,mu,std)
+endfunction
+h = scf();
+subplot(2,1,1);
+x = linspace(-40,10,1000);
+p = mynorstd ( x );
+plot(x,p);
+for k = 1 : size(x,"*")
+  c(k) = condnb_condnum(mynorstd,x(k));
+end
+subplot(2,1,2);
+plot(x,c)
+xtitle("Conditionning of Normal Standard","x","Condition Number");
+h.children(1).y_location = "left";
+h.children(2).y_location = "left";
+   ]]></programlisting>
+
+    <para>
+    The previous script produces the following plot.
+    </para>
+
+   <para>
+   <imagedata fileref="../images/gammalncond.png" />
+   </para>
+
+    <para>
+    The previous figure shows two pikes, at x=1 and x=2.
+    </para>
+
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+    <simplelist type="vert">
+      <member>Michael Baudin, 2014</member>
+    </simplelist>
+  </refsection>
+
+</refentry>

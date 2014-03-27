@@ -2,6 +2,8 @@ changelog of the Condition Number Toolbox
 
 condnb (not released yet)
     * Fixed bug in condnb_tancond.
+    * Added a tutorial on the condition number of ln(gamma(x)), 
+      which is ill-conditionned for x=1 and x=2.
 
 condnb (0.2)
     * Fixed ticket #260: the plot example in acos did not work.
