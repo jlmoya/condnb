@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = condnb_erfcond ( x )
+   [c, y] = condnb_erfcond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -52,7 +52,8 @@ The condition number is :
    <para>
 <latex>
 \begin{eqnarray}
-c(x) = \frac{2}{\sqrt{\pi}} \left| \frac{x\exp\left(-x^2\right)}{f(x)} \right|
+c(x) = \frac{2}{\sqrt{\pi}}
+\left| \frac{x\exp\left(-x^2\right)}{f(x)} \right|
 \end{eqnarray}
 </latex>
    </para>
@@ -77,11 +78,11 @@ number is never greater than 1.
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = condnb_erfcond ( 1 )
-[c,y] = condnb_erfcond ( 1.e2 )
-[c,y] = condnb_erfcond ( 0 )
+[c, y] = condnb_erfcond(1)
+[c, y] = condnb_erfcond(1.e2)
+[c, y] = condnb_erfcond(0)
 
-condnb_plotcond ( condnb_erfcond , linspace(-6,6,1000) );
+condnb_plotcond(condnb_erfcond, linspace(-6,6,1000));
 
    ]]></programlisting>
 </refsection>

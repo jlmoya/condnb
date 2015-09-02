@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = condnb_coscond ( x )
+   [c, y] = condnb_coscond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -47,7 +47,7 @@
 Computes the condition number of the cos function.
    </para>
    <para>
-The condition number is :
+The condition number is:
    </para>
    <para>
 <latex>
@@ -60,7 +60,9 @@ c(x) = \left| \frac{x \sin(x)}{\cos(x)} \right|
 The cos function has a large condition number if
 <itemizedlist>
 <listitem>x is large,</listitem>
-<listitem>x=k*pi/2, where k is an odd integer (where cos(x)=0).</listitem>
+<listitem>
+x=k*pi/2, where k is an odd integer (where cos(x)=0).
+</listitem>
 </itemizedlist>
    </para>
    <para>
@@ -70,10 +72,10 @@ The cos function has a large condition number if
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = condnb_coscond ( 1 ) // ~1
-[c,y] = condnb_coscond ( %pi/2 ) // ~10^16
+[c, y] = condnb_coscond(1)     // ~1
+[c, y] = condnb_coscond(%pi/2) // ~10^16
 
-condnb_plotcond ( condnb_coscond , linspace(-4,4,1000) );
+condnb_plotcond(condnb_coscond, linspace(-4, 4, 1000));
 
    ]]></programlisting>
 </refsection>

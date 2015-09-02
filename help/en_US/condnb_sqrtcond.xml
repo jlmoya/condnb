@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = condnb_sqrtcond ( x )
+   [c, y] = condnb_sqrtcond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -47,7 +47,7 @@
 Computes the condition number of the square root function.
    </para>
    <para>
-The condition number is :
+The condition number is:
    </para>
    <para>
 <latex>
@@ -66,9 +66,9 @@ This function has a good condition number.
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = condnb_sqrtcond ( 2 )
+[c, y] = condnb_sqrtcond(2);
 
-condnb_plotcond ( condnb_sqrtcond , linspace(1,1.e10,1000) );
+condnb_plotcond(condnb_sqrtcond, linspace(1, 1.e10, 1000));
 
    ]]></programlisting>
 </refsection>

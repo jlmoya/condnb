@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = condnb_sumcond ( x )
+   [c, y] = condnb_sumcond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -47,12 +47,12 @@
 Computes the condition number of the sum function.
    </para>
    <para>
-The condition number is :
+The condition number is:
    </para>
    <para>
 <latex>
 \begin{eqnarray}
-c(x) = \frac { \sum_{i=1,n} |x_i|}{\left| S(x) \right|}
+c(x) = \frac { \sum_{i = 1, n} |x_i|}{\left| S(x)\right|}
 \end{eqnarray}
 </latex>
    </para>
@@ -62,7 +62,7 @@ where
    <para>
 <latex>
 \begin{eqnarray}
-S(x) = \sum_{i=1,n} x_i
+S(x) = \sum_{i = 1, n} x_i
 \end{eqnarray}
 </latex>
    </para>
@@ -81,15 +81,15 @@ and of very different magnitudes.
 // A badly conditionned sum, with inaccurate result
 xl = 10^(1:15);
 x = [-xl xl+0.1];
-[c,y] = condnb_sumcond ( x )
-expected = 1.5
+[c, y] = condnb_sumcond(x);
+expected = 1.5;
 
 // A badly conditionned sum, with accurate result !
 // The bad conditionning does not imply that the result is not accurate.
 xl = 10^(1:15);
 x = [-xl xl];
-[c,y] = condnb_sumcond ( x )
-expected = 0
+[c, y] = condnb_sumcond(x);
+expected = 0;
 
    ]]></programlisting>
 </refsection>

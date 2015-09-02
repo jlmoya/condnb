@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = condnb_sincond ( x )
+   [c, y] = condnb_sincond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -47,7 +47,7 @@
 Computes the condition number of the sin function.
    </para>
    <para>
-The condition number is :
+The condition number is:
    </para>
    <para>
 <latex>
@@ -60,7 +60,9 @@ c(x) = \left| \frac{x \cos(x)}{\sin(x)} \right|
 The sin function has a large condition number if
 <itemizedlist>
 <listitem>x is large,</listitem>
-<listitem>x is a nonzero integer multiple of pi (where sin(x)=0).</listitem>
+<listitem>
+x is a nonzero integer multiple of pi(where sin(x) = 0).
+</listitem>
 </itemizedlist>
    </para>
    <para>
@@ -70,16 +72,16 @@ The sin function has a large condition number if
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = condnb_sincond ( 1 )
-c = condnb_sincond ( 0 ) // c = 1
+[c, y] = condnb_sincond(1)
+c = condnb_sincond(0); // c = 1
 
 // http://bugzilla.scilab.org/show_bug.cgi?id=5738
-[c,y] = condnb_sincond ( %pi )
-245850922/78256779 == %pi
-// XCAS : evalf(sin(245850922/78256779),50)
-expected = 0.781793661990754354001e-16
+[c, y] = condnb_sincond(%pi);
+245850922/78256779 == %pi;
+// XCAS : evalf(sin(245850922/78256779), 50);
+expected = 0.781793661990754354001e-16;
 
-condnb_plotcond ( condnb_sincond , linspace(-4,4,1000) );
+condnb_plotcond(condnb_sincond, linspace(-4, 4, 1000));
 
    ]]></programlisting>
 </refsection>

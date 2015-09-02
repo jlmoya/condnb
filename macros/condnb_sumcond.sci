@@ -6,72 +6,72 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y] = condnb_sumcond ( x )
-  // Computes the condition number of the sum function.
-  // 
-  // Calling Sequence
-  //   [c,y] = condnb_sumcond ( x )
-  // 
-  // Parameters
-  //   x : a n-by-m matrix of doubles
-  //   c : a n-by-m matrix of doubles, the condition number
-  //   y : a n-by-m, matrix of doubles, the function values
-  // 
-  // Description
-  // Computes the condition number of the sum function.
-  //
-  // The condition number is :
-  //
-  //<latex>
-  //\begin{eqnarray}
-  //c(x) = \frac { \sum_{i=1,n} |x_i|}{\left| S(x) \right|} 
-  //\end{eqnarray}
-  //</latex>
-  //
-  // where
-  //
-  //<latex>
-  //\begin{eqnarray}
-  //S(x) = \sum_{i=1,n} x_i 
-  //\end{eqnarray}
-  //</latex>
-  // 
-  // The sum function has a large condition number if 
-  // the sum is small, but the values are of opposite sign 
-  // and of very different magnitudes.
-  // 
-  // Examples
-  //  // A badly conditionned sum, with inaccurate result
-  //  xl = 10^(1:15);
-  //  x = [-xl xl+0.1];
-  //  [c,y] = condnb_sumcond ( x )
-  //  expected = 1.5
-  //
-  //  // A badly conditionned sum, with accurate result !
-  //  // The bad conditionning does not imply that the result is not accurate.
-  //  xl = 10^(1:15);
-  //  x = [-xl xl];
-  //  [c,y] = condnb_sumcond ( x )
-  //  expected = 0
-  //
-  // Authors
-  // Michael Baudin, DIGITEO, 2010
-  //
-  
-  [lhs, rhs] = argn()
-  apifun_checkrhs ( "condnb_sumcond" , rhs , 1:1 )
-  apifun_checklhs ( "condnb_sumcond" , lhs , 0:2 )
-  //
-  // Check type
-  apifun_checktype ( "condnb_sumcond" , x , "x" , 1 , "constant" )
-  // Check size : OK
-  // Check content : OK
-  //
-  y = sum(x)
-  if ( abs(y) == 0 ) then
-    c = sum(abs(x)) * %inf
-  else
-    c = sum(abs(x)) / abs(y)
-  end
+function [c, y] = condnb_sumcond(x)
+    // Computes the condition number of the sum function.
+    //
+    // Calling Sequence
+    //   [c, y] = condnb_sumcond(x)
+    //
+    // Parameters
+    //   x : a n-by-m matrix of doubles
+    //   c : a n-by-m matrix of doubles, the condition number
+    //   y : a n-by-m, matrix of doubles, the function values
+    //
+    // Description
+    // Computes the condition number of the sum function.
+    //
+    // The condition number is:
+    //
+    //<latex>
+    //\begin{eqnarray}
+    //c(x) = \frac { \sum_{i = 1, n} |x_i|}{\left| S(x)\right|}
+    //\end{eqnarray}
+    //</latex>
+    //
+    // where
+    //
+    //<latex>
+    //\begin{eqnarray}
+    //S(x) = \sum_{i = 1, n} x_i
+    //\end{eqnarray}
+    //</latex>
+    //
+    // The sum function has a large condition number if
+    // the sum is small, but the values are of opposite sign
+    // and of very different magnitudes.
+    //
+    // Examples
+    //  // A badly conditionned sum, with inaccurate result
+    //  xl = 10^(1:15);
+    //  x = [-xl xl+0.1];
+    //  [c, y] = condnb_sumcond(x);
+    //  expected = 1.5;
+    //
+    //  // A badly conditionned sum, with accurate result !
+    //  // The bad conditionning does not imply that the result is not accurate.
+    //  xl = 10^(1:15);
+    //  x = [-xl xl];
+    //  [c, y] = condnb_sumcond(x);
+    //  expected = 0;
+    //
+    // Authors
+    // Michael Baudin, DIGITEO, 2010
+    //
+
+    [lhs, rhs] = argn();
+    apifun_checkrhs("condnb_sumcond", rhs, 1:1);
+    apifun_checklhs("condnb_sumcond", lhs, 0:2);
+
+    // Check type
+    apifun_checktype("condnb_sumcond", x, "x", 1, "constant");
+    // Check size : OK
+    // Check content : OK
+
+    y = sum(x);
+    if abs(y) == 0 then
+        c = sum(abs(x)) * %inf;
+    else
+        c = sum(abs(x)) / abs(y);
+    end
 endfunction
 

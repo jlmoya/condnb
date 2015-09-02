@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   condnb_plotcond ( f , x )
+   condnb_plotcond(f, x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -50,17 +50,20 @@ Move the y-label to the left if x data contains mixed signs.
    <para>
 The header of the function f must be
 <programlisting>
-[c,y]=f(x)
+[c, y] = f(x)
 </programlisting>
-where x is the current point, y is the function value and c is the condition number.
+where x is the current point,
+y is the function value and
+c is the condition number.
    </para>
    <para>
-It might happen that the function requires additionnal arguments to be evaluated.
+It might happen that the function requires additionnal
+arguments to be evaluated.
 In this case, we can use the following feature.
-The function f can also be the list (fun,a1,a2,...).
+The function f can also be the list(fun, a1, a2, ...).
 In this case fun, the first element in the list, must have the header:
 <programlisting>
-[c,y] = fun ( x , a1 , a2 , ... )
+[c, y] = fun(x, a1, a2, ...)
 </programlisting>
 where the input arguments a1, a2, ...
 will be automatically be appended at the end of the calling sequence.
@@ -75,58 +78,59 @@ will be automatically be appended at the end of the calling sequence.
 // The values of atan and its condition are regular:
 // use a regular scale.
 scf();
-condnb_plotcond ( condnb_atancond , linspace(-1,1,1000) );
+condnb_plotcond(condnb_atancond, linspace(-1, 1, 1000));
 
-// The condition values of acos are positive and of very different magnitudes :
+// The condition values of acos are positive and of
+// very different magnitudes:
 // automatically switches to log scale.
 scf();
-condnb_plotcond ( condnb_acoscond , linspace(-1,1,1000) );
+condnb_plotcond(condnb_acoscond, linspace(-1, 1, 1000));
 scf();
-condnb_plotcond ( condnb_sincond , linspace(-4,4,1000) );
+condnb_plotcond(condnb_sincond, linspace(-4, 4, 1000));
 
-// The exp values are positive and of very different magnitudes :
+// The exp values are positive and of very different magnitudes:
 // automatically switches to log scale.
 scf();
-condnb_plotcond ( condnb_expcond , linspace(-7e2,7.e2,1000) );
+condnb_plotcond(condnb_expcond, linspace(-7e2, 7.e2, 1000));
 
 // The values of the condition number are very close to zero,
 // but we keep the regular scale, as low condition numbers
 // are of no interest for us.
 scf();
-condnb_plotcond ( condnb_erfcond , linspace(-6,6,1000) );
+condnb_plotcond(condnb_erfcond, linspace(-6, 6, 1000));
 
 // A case where we plot a customized condition number function.
-function x=myinvnorstd(p)
-mu = zeros(p)
-std = ones(p)
-q = 1-p
-x = cdfnor("X",mu,std,p,q)
+function x = myinvnorstd(p)
+mu = zeros(p);
+std = ones(p);
+q = 1 - p;
+x = cdfnor("X", mu, std, p, q);
 endfunction
-function [c,x]=myinvnorstdcond(p)
-for k = 1 : size(p,"*")
-[ck,xk] = condnb_condnum(myinvnorstd,p(k))
-c(k) = ck
-x(k) = xk
+function [c, x] = myinvnorstdcond(p)
+for k = 1 : size(p, "*")
+[ck, xk] = condnb_condnum(myinvnorstd, p(k));
+c(k) = ck;
+x(k) = xk;
 end
 endfunction
-h=scf();
-condnb_plotcond ( myinvnorstdcond , linspace(1e-5,1-1e-5,1000) );
+h = scf();
+condnb_plotcond(myinvnorstdcond, linspace(1e-5, 1-1e-5, 1000));
 
 // A case where we plot a customized condition number function,
 // which needs additionnal arguments.
-function x=myinvnor(p,mu,std)
-q = 1-p
-x = cdfnor("X",ones(p)*mu,ones(p)*std,p,q)
+function x = myinvnor(p, mu, std)
+q = 1 - p;
+x = cdfnor("X", ones(p)*mu, ones(p)*std, p, q);
 endfunction
-function [c,x]=myinvnorcond(p,mu,std)
-for k = 1 : size(p,"*")
-[ck,xk] = condnb_condnum(list(myinvnor,mu,std),p(k))
-c(k) = ck
-x(k) = xk
+function [c, x] = myinvnorcond(p, mu, std)
+for k = 1 : size(p, "*")
+[ck, xk] = condnb_condnum(list(myinvnor, mu, std), p(k));
+c(k) = ck;
+x(k) = xk;
 end
 endfunction
-h=scf();
-condnb_plotcond ( list(myinvnorcond,1,2) , linspace(1e-5,1-1e-5,1000) );
+h = scf();
+condnb_plotcond(list(myinvnorcond, 1, 2), linspace(1e-5, 1-1e-5, 1000));
 
    ]]></programlisting>
 </refsection>

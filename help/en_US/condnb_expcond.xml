@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = condnb_expcond ( x )
+   [c, y] = condnb_expcond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -47,7 +47,7 @@
 Computes the condition number of the exp function.
    </para>
    <para>
-The condition number is :
+The condition number is:
    </para>
    <para>
 <latex>
@@ -69,10 +69,10 @@ it is never larger than 1.e2.
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = condnb_expcond ( 1 )
-[c,y] = condnb_expcond ( 1.e2 )
+[c, y] = condnb_expcond(1);
+[c, y] = condnb_expcond(1.e2);
 
-condnb_plotcond ( condnb_expcond , linspace(-7e2,7.e2,1000) );
+condnb_plotcond(condnb_expcond, linspace(-7e2, 7.e2, 1000));
 
    ]]></programlisting>
 </refsection>

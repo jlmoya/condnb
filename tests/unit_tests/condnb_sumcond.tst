@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 function flag = MY_condnb_equal ( computed , expected )
@@ -45,7 +45,7 @@ xl = 10^(1:15);
 x = [-xl xl+0.1];
 [c,y] = condnb_sumcond ( x );
 MY_condnb_close ( y , 1.5 , 1 );
-// We can get two answers  : c = 1.3675213675D+15 and c = 1.26984126984126950e+015, 
+// We can get two answers  : c = 1.3675213675D+15 and c = 1.26984126984126950e+015,
 // depending on the session.
 MY_condnb_equal ( or(c==[1.367521367521367000D+15 1.26984126984126950e+015] ) , %t );
 
@@ -55,7 +55,7 @@ xl = 10^(1:15);
 x = [-xl xl];
 [c,y] = condnb_sumcond ( x );
 // We can get two answers : sum(x)=0 and sum(x) = 1.75 !!!
-// It depends on the Scilab session: guess that this is an effect of the 
+// It depends on the Scilab session: guess that this is an effect of the
 // MKL.
 MY_condnb_equal ( y , 0 );
 MY_condnb_equal ( c , %inf );

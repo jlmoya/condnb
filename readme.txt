@@ -3,10 +3,10 @@ Condition Number toolbox
 Purpose
 ----
 
-These functions provides the condition number of various elementary functions. 
-Their goal is to evaluate the potential numerical difficulty of evaluating 
-numerically a function at a given point. 
-We may use this module while testing a given function. 
+These functions provides the condition number of various elementary functions.
+Their goal is to evaluate the potential numerical difficulty of evaluating
+numerically a function at a given point.
+We may use this module while testing a given function.
 
 The toolbox is based on macros.
 

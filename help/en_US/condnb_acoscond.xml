@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = condnb_acoscond ( x )
+   [c,y] = condnb_acoscond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -47,7 +47,7 @@
 Computes the condition number of the acos function.
    </para>
    <para>
-The condition number is :
+The condition number is:
    </para>
    <para>
 <latex>
@@ -70,14 +70,14 @@ The acos function has a large condition number if
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = condnb_acoscond ( 0.5 )        // c~1
-[c,y] = condnb_acoscond ( 1-%eps/2 )   // c~10^7
-[c,y] = condnb_acoscond ( -1+%eps/2 )  // c~10^7
-condnb_acoscond ( -1 ) // %inf
-condnb_acoscond ( 1 )  // %inf
-condnb_acoscond ( 0 )  // 0
+[c, y] = condnb_acoscond(0.5)        // c~1
+[c, y] = condnb_acoscond(1-%eps/2)   // c~10^7
+[c, y] = condnb_acoscond(-1+%eps/2)  // c~10^7
+condnb_acoscond(-1) // %inf
+condnb_acoscond(1)  // %inf
+condnb_acoscond(0)  // 0
 
-condnb_plotcond ( condnb_acoscond , linspace(-1,1,1000) );
+condnb_plotcond(condnb_acoscond , linspace(-1,1,1000) );
 
    ]]></programlisting>
 </refsection>

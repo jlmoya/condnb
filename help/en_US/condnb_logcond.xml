@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c,y] = condnb_logcond ( x )
+   [c, y] = condnb_logcond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -47,7 +47,7 @@
 Computes the condition number of the exp function.
    </para>
    <para>
-The condition number is :
+The condition number is:
    </para>
    <para>
 <latex>
@@ -66,10 +66,10 @@ This function is badly conditionned near x=1.
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-[c,y] = condnb_logcond ( 2 )
-[c,y] = condnb_logcond ( 1 )
+[c, y] = condnb_logcond(2);
+[c, y] = condnb_logcond(1);
 
-condnb_plotcond ( condnb_logcond , linspace(1.e-10,10,1000) );
+condnb_plotcond(condnb_logcond, linspace(1.e-10, 10, 1000));
 
    ]]></programlisting>
 </refsection>
