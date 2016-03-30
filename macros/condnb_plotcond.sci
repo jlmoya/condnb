@@ -1,4 +1,5 @@
-// Copyright(C)2010 - DIGITEO - Michael Baudin
+// Copyright(C) 2016 - Michael Baudin
+// Copyright(C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -109,7 +110,7 @@ function condnb_plotcond(__plotcond_funccbck__, x)
 
     // Check type
     apifun_checktype("condnb_plotcond", __plotcond_funccbck__, "f", 1, ..
-                     ["function" "fptr" "list"]);
+    ["function" "fptr" "list"]);
     apifun_checktype("condnb_plotcond", x, "x", 2, "constant");
     // Check size
     apifun_checkvector("condnb_plotcond", x, "x", 2, size(x, "*"));
@@ -140,16 +141,24 @@ function condnb_plotcond(__plotcond_funccbck__, x)
     if find(y <= 0) == [] then
         fmax = max(round(log10(y)));
         fmin = min(round(log10(y)));
-        if fmax > fmin + 2 then
-            h.children(2).log_flags = "nln";
+        // Workaround for bug : http://bugzilla.scilab.org/show_bug.cgi?id=14202
+        // Remove "if ( fmax-fmin<600 ) then" when the bug is fixed.
+        if ( fmax-fmin<600 ) then
+            if fmax > fmin + 2 then
+                h.children(2).log_flags = "nln";
+            end
         end
     end
     // Set log scale for the condition, if necessary
     c(find(c == 0)) = [];
     cmax = max(round(log10(c)));
     cmin = min(round(log10(c)));
-    if cmax > cmin + 2 then
-        h.children(1).log_flags = "nln";
+    // Workaround for bug : http://bugzilla.scilab.org/show_bug.cgi?id=14202
+    // Remove "if ( fmax-fmin<600 ) then" when the bug is fixed.
+    if ( cmax-cmin<600 ) then
+        if cmax > cmin + 2 then
+            h.children(1).log_flags = "nln";
+        end
     end
     // Push the y-label to the left, if necessary
     if min(x) * max(x) < 0 then

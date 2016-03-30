@@ -17,13 +17,8 @@ function [c, y] = condnb_condnum(varargin)
     // Parameters
     //   f : a function with header y = f(x)
     //   x : a vector of doubles, the current point
-    //   order : a 1x1 matrix of floating point integers,
-    //           the order (Default order = 2).
-    //           Available are order = 1, 2, 4, 6.
-    //           If order == [], then the default order is used.
-    //   h : a matrix of doubles, the step.
-    //       Default tries to be optimal for accuracy.
-    //       If h == [], then the default h is used.
+    //   order : a 1x1 matrix of floating point integers, the order (Default order = 2). Available are order = 1, 2, 4, 6. If order == [], then the default order is used.
+    //   h : a matrix of doubles, the step. Default tries to be optimal for accuracy. If h == [], then the default h is used.
     //   c : the condition number as the ratio ry/rx
     //   y : the computed value of f at point x
     //

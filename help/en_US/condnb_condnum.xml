@@ -39,9 +39,9 @@
    <varlistentry><term>x :</term>
       <listitem><para> a vector of doubles, the current point</para></listitem></varlistentry>
    <varlistentry><term>order :</term>
-      <listitem><para> a 1x1 matrix of floating point integers,</para></listitem></varlistentry>
+      <listitem><para> a 1x1 matrix of floating point integers, the order (Default order = 2). Available are order = 1, 2, 4, 6. If order == [], then the default order is used.</para></listitem></varlistentry>
    <varlistentry><term>h :</term>
-      <listitem><para> a matrix of doubles, the step.</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles, the step. Default tries to be optimal for accuracy. If h == [], then the default h is used.</para></listitem></varlistentry>
    <varlistentry><term>c :</term>
       <listitem><para> the condition number as the ratio ry/rx</para></listitem></varlistentry>
    <varlistentry><term>y :</term>

@@ -14,7 +14,9 @@ To get an overview of the functions in this module, use :
 
 help condnb_overview
 
-This module uses the apifun module.
+This module uses the following modules :
+* apifun, v>=0.4
+
 
 Features
 --------

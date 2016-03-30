@@ -7,40 +7,11 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 // <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
-//
-// condnb_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = MY_condnb_close ( computed, expected, epsilon )
-  if (expected==0.0) then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if shift < epsilon then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then bugmes();quit;end
-endfunction
-function flag = MY_condnb_equal ( computed , expected )
-  if computed==expected then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then bugmes();quit;end
-endfunction
 [c,y] = condnb_logcond ( 2 );
-MY_condnb_close ( y , 7.389056098930649519 , 10*%eps );
-MY_condnb_close ( c , 1.442695040888963387 , 10*%eps );
+assert_checkalmostequal ( y , 7.389056098930649519 , 10*%eps );
+assert_checkalmostequal ( c , 1.442695040888963387 , 10*%eps );
 //
 ieee(2);
 [c,y] = condnb_logcond ( 1 );
-MY_condnb_close ( y , 2.718281828459045091 , 10*%eps );
-MY_condnb_equal ( c , %inf );
+assert_checkalmostequal ( y , 2.718281828459045091 , 10*%eps );
+assert_checkequal ( c , %inf );

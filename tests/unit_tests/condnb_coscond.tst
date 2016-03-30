@@ -9,33 +9,11 @@
 // <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
-//
-// condnb_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = MY_condnb_close ( computed, expected, epsilon )
-  if (expected==0.0) then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if shift < epsilon then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
-
 [c,y] = condnb_coscond ( 1 );
-MY_condnb_close ( y , 5.4030230587D-01 , 1.e-8 );
-MY_condnb_close ( c , 1.5574077247D+00 , 1.e-8 );
+assert_checkalmostequal ( y , 5.4030230587D-01 , 1.e-8 );
+assert_checkalmostequal ( c , 1.5574077247D+00 , 1.e-8 );
 //
 [c,y] = condnb_coscond ( %pi/2 );
-MY_condnb_close ( y , 3.908968309953771770e-17 , 1 );
-MY_condnb_close ( c , 2.5653050788D+16 , 1.e-1 );
+assert_checkalmostequal ( y , 3.908968309953771770e-17 , 1 );
+assert_checkalmostequal ( c , 2.5653050788D+16 , 1.e-1 );
 

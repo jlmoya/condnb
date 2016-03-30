@@ -17,7 +17,7 @@
 //   computed, expected : the two matrices to compare
 //   epsilon : a small number
 //
-function flag = MY_condnb_close ( computed, expected, epsilon )
+function flag = assert_checkalmostequal ( computed, expected, epsilon )
   if (expected==0.0) then
     shift = norm(computed-expected);
   else
@@ -31,7 +31,7 @@ function flag = MY_condnb_close ( computed, expected, epsilon )
   if flag <> 1 then pause,end
 endfunction
 
-function flag = MY_condnb_equal ( computed , expected )
+function flag = assert_checkequal ( computed , expected )
   if computed==expected then
     flag = 1;
   else
@@ -41,18 +41,18 @@ function flag = MY_condnb_equal ( computed , expected )
 endfunction
 
 [c,y] = condnb_asincond ( 0.5 );
-MY_condnb_close ( y , 0.523598775598299 , %eps );
-MY_condnb_close ( c , 1.10265779084358 , 100*%eps );
+assert_checkalmostequal ( y , 0.523598775598299 , %eps );
+assert_checkalmostequal ( c , 1.10265779084358 , 100*%eps );
 //
 [c,y] = condnb_asincond ( 0 );
-MY_condnb_equal ( y , 0 );
-MY_condnb_equal ( c , 1 );
+assert_checkequal ( y , 0 );
+assert_checkequal ( c , 1 );
 //
 [c,y] = condnb_asincond ( 1 );
-MY_condnb_equal ( y , %pi/2 );
-MY_condnb_equal ( c , %inf );
+assert_checkequal ( y , %pi/2 );
+assert_checkequal ( c , %inf );
 //
 [c,y] = condnb_asincond ( -1 );
-MY_condnb_equal ( y , -%pi/2 );
-MY_condnb_equal ( c , %inf );
+assert_checkequal ( y , -%pi/2 );
+assert_checkequal ( c , %inf );
 
