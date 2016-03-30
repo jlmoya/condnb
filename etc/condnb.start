@@ -1,3 +1,4 @@
+// Copyright (C) 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -10,6 +11,7 @@ function root_tlbx = loadcondnblib ()
 
     TOOLBOX_NAME = "condnb"
     TOOLBOX_TITLE = "Condnb"
+    verbose=%f
 
     mprintf("Start %s\n",TOOLBOX_TITLE);
 
@@ -23,28 +25,28 @@ function root_tlbx = loadcondnblib ()
     root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
     //Load  functions library
-    // =============================================================================
-
     if ( %t ) then
-        mprintf("\tLoad macros\n");
+        if (verbose) then
+            mprintf("\tLoad macros\n");
+        end
         pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
         condnblib  = lib(pathmacros);
     end
 
     // load gateways
-    // =============================================================================
-
     if ( %f ) then
-        mprintf("\tLoad gateways\n");
+        if (verbose) then
+            mprintf("\tLoad gateways\n");
+        end
         ilib_verbose(0);
         exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
     end
 
     // Load and add help chapter
-    // =============================================================================
-
     if or(getscilabmode() == ["NW";"STD"]) then
-        mprintf("\tLoad help\n");
+        if (verbose) then
+            mprintf("\tLoad help\n");
+        end
         path_addchapter = pathconvert(root_tlbx+"/jar");
         if ( isdir(path_addchapter) <> [] ) then
             add_help_chapter(TOOLBOX_TITLE, path_addchapter, %F);
@@ -52,25 +54,26 @@ function root_tlbx = loadcondnblib ()
     end
 
     // add demos
-    // =============================================================================
     if ( %f ) then
-    if or(getscilabmode() == ["NW";"STD"]) then
-        mprintf("\tLoad demos\n");
-        demoscript = TOOLBOX_NAME + ".dem.gateway.sce"
-        pathdemos = pathconvert(fullfile(root_tlbx,"demos",demoscript),%f,%t);
-        add_demo(TOOLBOX_TITLE,pathdemos);
+        if or(getscilabmode() == ["NW";"STD"]) then
+            if (verbose) then
+                mprintf("\tLoad demos\n");
+            end
+            demoscript = TOOLBOX_NAME + ".dem.gateway.sce"
+            pathdemos = pathconvert(fullfile(root_tlbx,"demos",demoscript),%f,%t);
+            add_demo(TOOLBOX_TITLE,pathdemos);
+        end
     end
-    end
-
-    // =============================================================================
 
     // ====================================================================
     // A Welcome message.
 
-    mprintf("\tType ""help condnb_overview"" for quick start.\n");
-    //mprintf("\tType ""demo_gui()"" and search for "+TOOLBOX_TITLE+" for Demonstrations.\n");
+    if (verbose) then
+        mprintf("\tType ""help condnb_overview"" for quick start.\n");
+        mprintf("\tType ""demo_gui()"" and search for "+TOOLBOX_TITLE+" for Demonstrations.\n");
+    end
 
-    // =============================================================================
+    // ===============================================
     // Create variables at level #0
 
     condnblib = resume(condnblib)
