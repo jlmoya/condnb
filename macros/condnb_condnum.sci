@@ -1,3 +1,4 @@
+// Copyright (C) 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -17,13 +18,22 @@ function [c, y] = condnb_condnum(varargin)
     // Parameters
     //   f : a function with header y = f(x)
     //   x : a vector of doubles, the current point
-    //   order : a 1x1 matrix of floating point integers, the order (Default order = 2). Available are order = 1, 2, 4, 6. If order == [], then the default order is used.
+    //   order : a 1x1 matrix of floating point integers, the order (Default order = 2). Available are order = 1, 2, 4. If order == [], then the default order is used.
     //   h : a matrix of doubles, the step. Default tries to be optimal for accuracy. If h == [], then the default h is used.
-    //   c : the condition number as the ratio ry/rx
+    //   c : the relative condition number in 1-norm 
     //   y : the computed value of f at point x
     //
     // Description
-    //   Computes the condition number by using a finite difference formula.
+    //   Computes the relative condition number by using a finite difference 
+    // formula for approximating the Jacobian matrix.
+    //
+    // The relative condition number is :
+    //
+    //<latex>
+    //\begin{eqnarray}
+    //c(x) =  \frac{\|x\| \|J(x)\|}{\|f(x)\|}
+    //\end{eqnarray}
+    //</latex>
     //
     //   Any optional input argument equal to the empty matrix is replaced
     //   by its default value.
@@ -72,11 +82,10 @@ function [c, y] = condnb_condnum(varargin)
     //   cc = condnb_sqrtcond(1);
     //   cc = condnb_condnum(sqrt, 1, 2);
     //   cc = condnb_condnum(sqrt, 1, 4);
-    //   cc = condnb_condnum(sqrt, 1, 6);
     //   // Make a loop
     //   x = 1.;
-    //   order = [1 2 4 6];
-    //   for k = 1:4
+    //   order = [1 2 4];
+    //   for k = 1:3
     //     cc = condnb_condnum(sqrt, x, order(k));
     //     ce = sqrtcond(x);
     //     disp([order(k) cc ce]);
@@ -90,7 +99,8 @@ function [c, y] = condnb_condnum(varargin)
     // [cc, yc] = condnb_condnum(sqrt, 1, 4, []);
     //
     // Authors
-    //   Michael Baudin, Digiteo, 2010
+    // Copyright (C) 2016 - Michael Baudin
+    // Copyright (C) 2010 - DIGITEO - Michael Baudin
     //
 
     [lhs, rhs] = argn();
@@ -100,13 +110,13 @@ function [c, y] = condnb_condnum(varargin)
     // Get arguments
     __condnb_condnum_f = varargin(1);
     x = varargin(2);
-    order = argindefault(rhs, varargin, 3, 2);
-    h = argindefault(rhs, varargin, 4, []);
+    order = apifun_argindefault(varargin, 3, 2);
+    h = apifun_argindefault(varargin, 4, []);
     hflag = (h <> []);
 
     // Check types
     apifun_checktype("condnb_condnum", __condnb_condnum_f, "f", 1, ..
-                     ["function" "fptr" "list"]);
+    ["function" "fptr" "list"]);
     apifun_checktype("condnb_condnum", x, "x", 2, "constant");
     apifun_checktype("condnb_condnum", order, "order", 3, "constant");
     apifun_checktype("condnb_condnum", h, "h", 4, "constant");
@@ -130,38 +140,31 @@ function [c, y] = condnb_condnum(varargin)
     y = condnb_condnum_evalf(__condnb_condnum_f, x);
 
     // Check size of y
-    if size(y, "r") <> 1 ..
-     & size(y, "c") <> 1 then
-        errmsg = sprintf(gettext("%s: Unexpected size of %s: " ..
-                               + "variable has size %d while %d " ..
-                               + "is expected."), ..
-                         "condnb_condnum", "y=f(x)", ..
-                         size(y, "*"), 1);
-        error(errmsg);
-    end
-
+    apifun_checkvector("condnb_condnum",y,"y=f(x)",0)
+    //
+    choicenorm=1
+    //
     // Compute jacobian
-    jac = condnb_condnum_firstder(__condnb_condnum_f, x, order, h);
-    // Make jac a column vector
-    jac = jac(:);
-    if norm(x) == 0 then
-        // rx may be %inf or %nan, depending on norm(h)
-        rx = norm(h) * %inf;
+    jac = numderivative(__condnb_condnum_f, x, h, order);
+    normy=mymatrixnorm(y,choicenorm)
+    normjac=mymatrixnorm(jac,choicenorm)
+    normx=mymatrixnorm(x,choicenorm)
+    mod=ieee()
+    ieee(2)
+    c = normx*normjac/normy
+    ieee(mod)
+endfunction
+
+function y=mymatrixnorm(A,flag)
+    if (flag==1) then
+        y=max(sum(abs(A),'r'))
+    elseif (flag==%inf) then
+        y= max(sum(abs(A),'c'))
+    elseif (flag==2) then
+        y= max(svd(A))
     else
-        rx = norm(h) / norm(x);
-    end
-    if abs(y) == 0 then
-        // ry may be %inf or %nan, depending on abs(jac' * h)
-        ry = abs(jac' * h) * %inf;
-    else
-        ry = abs(jac' * h) / abs(y);
-    end
-    if rx == 0 then
-        // c may be %inf or %nan, depending on ry
-        c = ry * %inf;
-    else
-        c = ry / rx;
-    end
+        y= norm(A,flag)
+    end    
 endfunction
 
 function y = condnb_condnum_evalf(__condnb_condnum_f, x)
@@ -174,77 +177,6 @@ function y = condnb_condnum_evalf(__condnb_condnum_f, x)
         y = __condnb_condnum_f_f(x, __condnb_condnum_f(2:$));
     else
         y = __condnb_condnum_f(x);
-    end
-endfunction
-
-function jac = condnb_condnum_firstder(__condnb_condnum_f, x, order, h)
-    // Computes the first derivative (Jacobian matrix)
-    // by a finite difference formula
-    // http://reference.wolfram.com/mathematica/tutorial/NDSolvePDE.html#c:4
-    // (Reference for order = 6)
-    select order
-      case 1
-        fx = condnb_condnum_evalf(__condnb_condnum_f, x );
-        fxp = condnb_condnum_evalf(__condnb_condnum_f, x+h);
-        jac = (fxp - fx)/h;
-      case 2
-        fxp = condnb_condnum_evalf(__condnb_condnum_f, x+h);
-        fxm = condnb_condnum_evalf(__condnb_condnum_f, x-h);
-        jac = (fxp - fxm)/(2*h);
-      case 4
-        fxp = condnb_condnum_evalf(__condnb_condnum_f, x+h);
-        fxm = condnb_condnum_evalf(__condnb_condnum_f, x-h);
-        fxpp = condnb_condnum_evalf(__condnb_condnum_f, x+2*h);
-        fxmm = condnb_condnum_evalf(__condnb_condnum_f, x-2*h);
-        jac = (-fxpp + 8*fxp - 8*fxm + fxmm)/(12*h);
-      case 6
-        fxp = condnb_condnum_evalf(__condnb_condnum_f, x+h);
-        fxm = condnb_condnum_evalf(__condnb_condnum_f, x-h);
-        fxpp = condnb_condnum_evalf(__condnb_condnum_f, x+2*h);
-        fxmm = condnb_condnum_evalf(__condnb_condnum_f, x-2*h);
-        fxppp = condnb_condnum_evalf(__condnb_condnum_f, x+3*h);
-        fxmmm = condnb_condnum_evalf(__condnb_condnum_f, x-3*h);
-        jac = (fxppp - 9*fxpp + 45*fxp - 45*fxm + 9*fxmm - fxmmm)/(60*h);
-      else
-        errmsg = sprintf(gettext("%s: Unexpected order = %d provided."), ..
-                         "condnb_condnum_firstder", order);
-        error(errmsg);
-    end
-endfunction
-
-function h = condnb_condnum_optimalh(order)
-    // Returns an optimal step h given order
-    // alpha1 : the power of h in the bottom term in the
-    // finite difference formula : jac = (.*f(.)+.*f(.)+...)/(.*h^alpha1)
-    select order
-      case 1
-        alpha1 = 1;
-      case 2
-        alpha1 = 1;
-      case 4
-        alpha1 = 1;
-      case 6
-        alpha1 = 1;
-      else
-        errmsg = sprintf(gettext("%s: Unexpected order = %d provided."), ..
-                "condnb_condnum_optimalh", order);
-        error(errmsg);
-    end
-    h = %eps^(1/(alpha1+order));
-endfunction
-
-function argin = argindefault(rhs, vararglist, ivar, default)
-    // Returns the value of the input argument #ivar.
-    // If this argument was not provided, or was equal to the
-    // empty matrix, returns the default value.
-    if rhs < ivar then
-        argin = default;
-    else
-        if vararglist(ivar) <> [] then
-            argin = vararglist(ivar);
-        else
-            argin = default;
-        end
     end
 endfunction
 

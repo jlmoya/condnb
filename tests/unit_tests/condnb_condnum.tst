@@ -99,9 +99,9 @@ assert_checkequal ( yc , ye );
 // Check various orders
 x = 1.;
 precision = [1.e-7 1.e-11 1.e-12 1.e-13];
-order = [1 2 4 6];
+order = [1 2 4];
 [ce,ye] = sqrtcond ( x );
-for k = 1:4
+for k = 1:3
     [cc,yc] = condnb_condnum ( sqrt , x , order(k) );
     assert_checkalmostequal ( cc , ce , precision(k) );
     assert_checkequal ( yc , ye );
@@ -147,11 +147,11 @@ function [c,y] = myfuncond(x,a,b,c)
 endfunction
 x = 1;
 f = list(myfun,1,2,3);
-order = [1 2 4 6];
+order = [1 2 4];
 ye = myfun(x,1,2,3);
 [ce,ye] = myfuncond(x,1,2,3);
 precision = [1.e-7 1.e-10 1.e-12 1.e-11];
-for k = 1 : 4
+for k = 1 : 3
     [cc,yc] = condnb_condnum ( f , x , order(k) );
     assert_checkalmostequal ( cc , ce , precision(k) );
     assert_checkequal ( yc , ye );
