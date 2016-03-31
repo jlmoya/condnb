@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from condnb_prodcond.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="condnb_prodcond" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>condnb_prodcond</refname>
+    <refpurpose>Computes the condition number of the product function.</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [c, y] = condnb_prodcond(x)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a n-by-m matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>c :</term>
+      <listitem><para> a n-by-m matrix of doubles, the condition number</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a n-by-m, matrix of doubles, the function values</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Computes the (relative) condition number of the sum function.
+This is with respect to the 1-norm for the input (and with
+the absolute value norm for the output).
+   </para>
+   <para>
+The condition number is:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+c(x) = \frac{\|x\|_1 \|J(x))\|_1}{|x_1 x_2 ... x_n|}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+where the i-th component of the Jacobian matrix J(x) is
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+J_i(x) = \prod_{\substack{j=1,...,n \\ j\neq i}} x_j
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+The sum function has a large condition number if
+the sum is small, but the values are of opposite sign
+and of very different magnitudes.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// A badly conditionned sum, with inaccurate result
+xl = 10^(1:15);
+x = [-xl xl+0.1];
+[c, y] = condnb_prodcond(x);
+expected = 1.5;
+
+// A badly conditionned sum, with accurate result !
+// The bad conditionning does not imply that the result is not accurate.
+xl = 10^(1:15);
+x = [-xl xl];
+[c, y] = condnb_prodcond(x);
+expected = 0;
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin, DIGITEO, 2010</member>
+   </simplelist>
+</refsection>
+</refentry>
