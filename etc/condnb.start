@@ -54,7 +54,7 @@ function root_tlbx = loadcondnblib ()
     end
 
     // add demos
-    if ( %f ) then
+    if ( %t ) then
         if or(getscilabmode() == ["NW";"STD"]) then
             if (verbose) then
                 mprintf("\tLoad demos\n");

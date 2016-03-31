@@ -1,6 +1,7 @@
 changelog of the Condition Number Toolbox
 
 condnb (not released yet)
+    * Created demo to search for ill-conditionned data.
     * Created condnb_prodcond : the condition number of the product.
     * Improved condnb_condnum to manage arbitrary norm.
     * Fixed condnb_condnum in the case of a multivariate function.
