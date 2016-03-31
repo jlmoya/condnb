@@ -18,21 +18,15 @@ function [c, y] = condnb_sumcond(x)
     //   y : a n-by-m, matrix of doubles, the function values
     //
     // Description
-    // Computes the condition number of the sum function.
+    // Computes the (relative) condition number of the sum function. 
+    // This is with respect to the 1-norm for the input (and with 
+    // the absolute value norm for the output).
     //
     // The condition number is:
     //
     //<latex>
     //\begin{eqnarray}
-    //c(x) = \frac { \sum_{i = 1, n} |x_i|}{\left| S(x)\right|}
-    //\end{eqnarray}
-    //</latex>
-    //
-    // where
-    //
-    //<latex>
-    //\begin{eqnarray}
-    //S(x) = \sum_{i = 1, n} x_i
+    //c(x) = \frac { |x_1|+|x_2|+...+|x_n|}{\left| x_1+x_2+...+x_n\right|}
     //\end{eqnarray}
     //</latex>
     //

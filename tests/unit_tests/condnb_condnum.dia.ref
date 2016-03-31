@@ -72,16 +72,19 @@ x = %pi;
 assert_checkalmostequal ( cc , ce , 1.e-10 );
 assert_checkequal ( yc , ye );
 //
+// Use a large x
 x = 1.000000357564167061e5;
-[cc,yc] = condnb_condnum ( sin , x );
+// Avoid the scaling for x in numderivative : force h
+h=%eps^(1/5);
+[cc,yc] = condnb_condnum ( sin , x , 4 , %eps^(1/5));
 [ce,ye] = sincond ( x );
 assert_checkalmostequal ( cc , ce , 1.e-6 );
 assert_checkequal ( yc , ye );
 //
 //
 // An ill-conditionned case for the sum.
-xl = 10^(1:15);
-x = [-xl xl+0.1];
+xl = (10^(1:15))';
+x = [-xl;xl+0.1];
 [cc,yc] = condnb_condnum ( sum , x );
 //[ce,ye] = sumcond(x); // ce = 1.269841270D+15
 assert_checkequal ( floor(log10(cc)) , 15 );
@@ -96,9 +99,9 @@ assert_checkequal ( yc , ye );
 // Check various orders
 x = 1.;
 precision = [1.e-7 1.e-11 1.e-12 1.e-13];
-order = [1 2 4 6];
+order = [1 2 4];
 [ce,ye] = sqrtcond ( x );
-for k = 1:4
+for k = 1:3
     [cc,yc] = condnb_condnum ( sqrt , x , order(k) );
     assert_checkalmostequal ( cc , ce , precision(k) );
     assert_checkequal ( yc , ye );
@@ -144,11 +147,11 @@ function [c,y] = myfuncond(x,a,b,c)
 endfunction
 x = 1;
 f = list(myfun,1,2,3);
-order = [1 2 4 6];
+order = [1 2 4];
 ye = myfun(x,1,2,3);
 [ce,ye] = myfuncond(x,1,2,3);
 precision = [1.e-7 1.e-10 1.e-12 1.e-11];
-for k = 1 : 4
+for k = 1 : 3
     [cc,yc] = condnb_condnum ( f , x , order(k) );
     assert_checkalmostequal ( cc , ce , precision(k) );
     assert_checkequal ( yc , ye );

@@ -44,7 +44,9 @@
 <refsection>
    <title>Description</title>
    <para>
-Computes the condition number of the sum function.
+Computes the (relative) condition number of the sum function.
+This is with respect to the 1-norm for the input (and with
+the absolute value norm for the output).
    </para>
    <para>
 The condition number is:
@@ -52,17 +54,7 @@ The condition number is:
    <para>
 <latex>
 \begin{eqnarray}
-c(x) = \frac { \sum_{i = 1, n} |x_i|}{\left| S(x)\right|}
-\end{eqnarray}
-</latex>
-   </para>
-   <para>
-where
-   </para>
-   <para>
-<latex>
-\begin{eqnarray}
-S(x) = \sum_{i = 1, n} x_i
+c(x) = \frac { |x_1|+|x_2|+...+|x_n|}{\left| x_1+x_2+...+x_n\right|}
 \end{eqnarray}
 </latex>
    </para>

@@ -74,8 +74,11 @@ x = %pi;
 assert_checkalmostequal ( cc , ce , 1.e-10 );
 assert_checkequal ( yc , ye );
 //
+// Use a large x
 x = 1.000000357564167061e5;
-[cc,yc] = condnb_condnum ( sin , x );
+// Avoid the scaling for x in numderivative : force h
+h=%eps^(1/5);
+[cc,yc] = condnb_condnum ( sin , x , 4 , %eps^(1/5));
 [ce,ye] = sincond ( x );
 assert_checkalmostequal ( cc , ce , 1.e-6 );
 assert_checkequal ( yc , ye );
@@ -83,8 +86,8 @@ assert_checkequal ( yc , ye );
 
 //
 // An ill-conditionned case for the sum.
-xl = 10^(1:15);
-x = [-xl xl+0.1];
+xl = (10^(1:15))';
+x = [-xl;xl+0.1];
 [cc,yc] = condnb_condnum ( sum , x );
 //[ce,ye] = sumcond(x); // ce = 1.269841270D+15
 assert_checkequal ( floor(log10(cc)) , 15 );

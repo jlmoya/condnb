@@ -1,7 +1,9 @@
 changelog of the Condition Number Toolbox
 
 condnb (not released yet)
-    * Fixed condition number of a multivariate function.
+    * Created condnb_prodcond : the condition number of the product.
+    * Improved condnb_condnum to manage arbitrary norm.
+    * Fixed condnb_condnum in the case of a multivariate function.
     * Fixed bug in condnb_tancond.
     * Added a tutorial on the condition number of ln(gamma(x)),
       which is ill-conditionned for x=1 and x=2.

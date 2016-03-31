@@ -14,12 +14,14 @@ function [c, y] = condnb_condnum(varargin)
     //   [c, y] = condnb_condnum(f, x)
     //   [c, y] = condnb_condnum(f, x, order)
     //   [c, y] = condnb_condnum(f, x, order, h)
+    //   [c, y] = condnb_condnum(f, x, order, h, normflag )
     //
     // Parameters
     //   f : a function with header y = f(x)
-    //   x : a vector of doubles, the current point
-    //   order : a 1x1 matrix of floating point integers, the order (Default order = 2). Available are order = 1, 2, 4. If order == [], then the default order is used.
+    //   x : a nx-by-1 vector of doubles, the current point
+    //   order : a double, integer value, the order (Default order = 2). Available are order = 1, 2, 4. If order == [], then the default order is used.
     //   h : a matrix of doubles, the step. Default tries to be optimal for accuracy. If h == [], then the default h is used.
+    //   normflag : a double, the norm (default=1). The available values are normflag=1 for the 1-norm, normflag=2 for the Euclidian norm and normflag=%inf for the infinite-norm.
     //   c : the relative condition number in 1-norm 
     //   y : the computed value of f at point x
     //
@@ -104,7 +106,7 @@ function [c, y] = condnb_condnum(varargin)
     //
 
     [lhs, rhs] = argn();
-    apifun_checkrhs("condnb_condnum", rhs, 2:4);
+    apifun_checkrhs("condnb_condnum", rhs, 2:5);
     apifun_checklhs("condnb_condnum", lhs, 0:2);
 
     // Get arguments
@@ -112,6 +114,7 @@ function [c, y] = condnb_condnum(varargin)
     x = varargin(2);
     order = apifun_argindefault(varargin, 3, 2);
     h = apifun_argindefault(varargin, 4, []);
+    normflag = apifun_argindefault(varargin, 5, 1);
     hflag = (h <> []);
 
     // Check types
@@ -120,35 +123,33 @@ function [c, y] = condnb_condnum(varargin)
     apifun_checktype("condnb_condnum", x, "x", 2, "constant");
     apifun_checktype("condnb_condnum", order, "order", 3, "constant");
     apifun_checktype("condnb_condnum", h, "h", 4, "constant");
+    apifun_checktype("condnb_condnum", normflag, "normflag", 5, "constant");
 
     // Check size
-    apifun_checkvector("condnb_condnum", x, "x", 2, size(x, "*"));
+    nx=size(x, "*")
+    apifun_checkveccol("condnb_condnum", x, "x", 2, nx);
     apifun_checkscalar("condnb_condnum", order, "order", 3);
+    apifun_checkscalar("condnb_condnum", normflag, "normflag", 5);
 
     // Check content
-    apifun_checkoption("condnb_condnum", order, "order", 3, [1 2 4 6]);
+    apifun_checkoption("condnb_condnum", order, "order", 3, [1 2 4]);
+    apifun_checkoption("condnb_condnum", normflag, "normflagrder", 5, [1 2 %inf]);
 
     // Make x a column vector
     x = x(:);
 
-    // Compute the step
-    if ~hflag then
-        h = condnb_condnum_optimalh(order);
-        h = h * (1+1.d-3*abs(x));
-        // Another strategy: h = max(h, h*abs(x));
-    end
     y = condnb_condnum_evalf(__condnb_condnum_f, x);
 
     // Check size of y
     apifun_checkvector("condnb_condnum",y,"y=f(x)",0)
     //
-    choicenorm=1
-    //
     // Compute jacobian
     jac = numderivative(__condnb_condnum_f, x, h, order);
-    normy=mymatrixnorm(y,choicenorm)
-    normjac=mymatrixnorm(jac,choicenorm)
-    normx=mymatrixnorm(x,choicenorm)
+    normy=mymatrixnorm(y,normflag)
+    normjac=mymatrixnorm(jac,normflag)
+    normx=mymatrixnorm(x,normflag)
+    // Temporary enable IEEE mode, in order to generate 
+    // NANs when appropriate.
     mod=ieee()
     ieee(2)
     c = normx*normjac/normy

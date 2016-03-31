@@ -27,6 +27,7 @@
    [c, y] = condnb_condnum(f, x)
    [c, y] = condnb_condnum(f, x, order)
    [c, y] = condnb_condnum(f, x, order, h)
+   [c, y] = condnb_condnum(f, x, order, h, normflag )
    
    </synopsis>
 </refsynopsisdiv>
@@ -37,11 +38,13 @@
    <varlistentry><term>f :</term>
       <listitem><para> a function with header y = f(x)</para></listitem></varlistentry>
    <varlistentry><term>x :</term>
-      <listitem><para> a vector of doubles, the current point</para></listitem></varlistentry>
+      <listitem><para> a nx-by-1 vector of doubles, the current point</para></listitem></varlistentry>
    <varlistentry><term>order :</term>
-      <listitem><para> a 1x1 matrix of floating point integers, the order (Default order = 2). Available are order = 1, 2, 4. If order == [], then the default order is used.</para></listitem></varlistentry>
+      <listitem><para> a double, integer value, the order (Default order = 2). Available are order = 1, 2, 4. If order == [], then the default order is used.</para></listitem></varlistentry>
    <varlistentry><term>h :</term>
       <listitem><para> a matrix of doubles, the step. Default tries to be optimal for accuracy. If h == [], then the default h is used.</para></listitem></varlistentry>
+   <varlistentry><term>normflag :</term>
+      <listitem><para> a double, the norm (default=1). The available values are normflag=1 for the 1-norm, normflag=2 for the Euclidian norm and normflag=%inf for the infinite-norm.</para></listitem></varlistentry>
    <varlistentry><term>c :</term>
       <listitem><para> the relative condition number in 1-norm</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
@@ -143,7 +146,8 @@ end
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin, Digiteo, 2010</member>
+   <member>Copyright (C) 2016 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

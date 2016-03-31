@@ -1,3 +1,4 @@
+// Copyright (C) 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -33,6 +34,7 @@ funmat = [
   "condnb_powcond"
   "condnb_condnum"
   "condnb_plotcond"
+  "condnb_prodcond"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
