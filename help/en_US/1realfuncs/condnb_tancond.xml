@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from condnb_tancond.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="condnb_tancond" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>condnb_tancond</refname>
+    <refpurpose>Computes the condition number of the tan function.</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [c, y] = condnb_tancond(x)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a n-by-m matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>c :</term>
+      <listitem><para> a n-by-m matrix of doubles, the condition number</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a n-by-m, matrix of doubles, the function values</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Computes the condition number of the tan function.
+   </para>
+   <para>
+The condition number is:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+c(x) = \left| \frac{x}{\cos(x)\sin(x)} \right|
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+The tan function has a large condition number if
+<itemizedlist>
+<listitem>x is large,</listitem>
+<listitem>x = k*pi/2, where k is a nonzero integer.</listitem>
+</itemizedlist>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+[c, y] = condnb_tancond(1);
+[c, y] = condnb_tancond(0); // 1
+[c, y] = condnb_tancond(%pi/2);
+[c, y] = condnb_tancond(%pi);
+
+condnb_plotcond(condnb_tancond, linspace(-4, 4, 1000));
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin, DIGITEO, 2010</member>
+   </simplelist>
+</refsection>
+</refentry>

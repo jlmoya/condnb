@@ -6,16 +6,17 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c, y] = condnb_sincond(x)
+function [c, y, jac] = condnb_sincond(x)
     // Computes the condition number of the sin function.
     //
     // Calling Sequence
-    //   [c, y] = condnb_sincond(x)
+    //   [c, y, jac] = condnb_sincond(x)
     //
     // Parameters
     //   x : a n-by-m matrix of doubles
     //   c : a n-by-m matrix of doubles, the condition number
     //   y : a n-by-m, matrix of doubles, the function values
+    //   jac : a n-by-m, matrix of doubles, the function derivatives
     //
     // Description
     // Computes the condition number of the sin function.
@@ -54,7 +55,7 @@ function [c, y] = condnb_sincond(x)
 
     [lhs, rhs] = argn();
     apifun_checkrhs("condnb_sincond", rhs, 1:1);
-    apifun_checklhs("condnb_sincond", lhs, 0:2);
+    apifun_checklhs("condnb_sincond", lhs, 0:3);
 
     // Check type
     apifun_checktype("condnb_sincond", x, "x", 1, "constant");
@@ -62,10 +63,10 @@ function [c, y] = condnb_sincond(x)
     // Check content : OK
 
     y = sin(x);
+    jac = cos(x)
     c = zeros(x);
     k = find(x <> 0);
-    c(k) =  abs(x(k) .* cos(x(k))) ..
-         ./ abs(y(k));
+    c(k) =  abs(x(k) .* jac(k))./ abs(y(k));
     k = find(x == 0);
     c(k) = 1;
 endfunction

@@ -1,4 +1,4 @@
-// Copyright (C) 2010 - DIGITEO - Michael Baudin
+// Copyright (C) 2016 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -6,16 +6,17 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c, y] = condnb_sumcond(x)
+function [c, y, jac] = condnb_sumcond(x)
     // Computes the condition number of the sum function.
     //
     // Calling Sequence
-    //   [c, y] = condnb_sumcond(x)
+    //   [c, y, jac] = condnb_sumcond(x)
     //
     // Parameters
     //   x : a n-by-m matrix of doubles
     //   c : a n-by-m matrix of doubles, the condition number
     //   y : a n-by-m, matrix of doubles, the function values
+    //   jac : a 1-by-nx matrix of doubles, the Jacobian of f at point x
     //
     // Description
     // Computes the (relative) condition number of the sum function. 
@@ -49,19 +50,21 @@ function [c, y] = condnb_sumcond(x)
     //  expected = 0;
     //
     // Authors
-    // Michael Baudin, DIGITEO, 2010
+    // Copyright (C) 2016 - Michael Baudin
     //
 
     [lhs, rhs] = argn();
     apifun_checkrhs("condnb_sumcond", rhs, 1:1);
-    apifun_checklhs("condnb_sumcond", lhs, 0:2);
+    apifun_checklhs("condnb_sumcond", lhs, 0:3);
 
     // Check type
     apifun_checktype("condnb_sumcond", x, "x", 1, "constant");
     // Check size : OK
+    apifun_checkveccol("condnb_sumcond", x, "x", 1)
     // Check content : OK
 
     y = sum(x);
+    jac=ones(x)'
     if abs(y) == 0 then
         c = sum(abs(x)) * %inf;
     else

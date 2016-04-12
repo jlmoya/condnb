@@ -7,23 +7,24 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c, y] = condnb_condnum(varargin)
+function [c, y, jac] = condnb_condnum(varargin)
     // Computes the empirical condition number of the function f at point x.
     //
     // Calling Sequence
-    //   [c, y] = condnb_condnum(f, x)
-    //   [c, y] = condnb_condnum(f, x, order)
-    //   [c, y] = condnb_condnum(f, x, order, h)
-    //   [c, y] = condnb_condnum(f, x, order, h, normflag )
+    //   [c, y, jac] = condnb_condnum(f, x)
+    //   [c, y, jac] = condnb_condnum(f, x, order)
+    //   [c, y, jac] = condnb_condnum(f, x, order, h)
+    //   [c, y, jac] = condnb_condnum(f, x, order, h, normflag )
     //
     // Parameters
     //   f : a function with header y = f(x)
-    //   x : a nx-by-1 vector of doubles, the current point
+    //   x : a nx-by-1 matrix of doubles, the current point
     //   order : a double, integer value, the order (Default order = 2). Available are order = 1, 2, 4. If order == [], then the default order is used.
     //   h : a matrix of doubles, the step. Default tries to be optimal for accuracy. If h == [], then the default h is used.
     //   normflag : a double, the norm (default=1). The available values are normflag=1 for the 1-norm, normflag=2 for the Euclidian norm and normflag=%inf for the infinite-norm.
-    //   c : the relative condition number in 1-norm 
-    //   y : the computed value of f at point x
+    //   c : a double, the relative condition number in the given norm 
+    //   y : a ny-by-1 matrix of doubles, the computed value of f at point x
+    //   jac : a ny-by-nx matrix of doubles, the Jacobian of f at point x
     //
     // Description
     //   Computes the relative condition number by using a finite difference 
@@ -36,6 +37,8 @@ function [c, y] = condnb_condnum(varargin)
     //c(x) =  \frac{\|x\| \|J(x)\|}{\|f(x)\|}
     //\end{eqnarray}
     //</latex>
+    //
+    // This is equation 12.6 in Trefethen, Bau.
     //
     //   Any optional input argument equal to the empty matrix is replaced
     //   by its default value.
@@ -104,10 +107,13 @@ function [c, y] = condnb_condnum(varargin)
     // Copyright (C) 2016 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     //
+    // Bibliography
+    //   "Numerical Linear Algebra", Loyd N. Trefethen, David Bau, III, SIAM, Lecture 12, "Conditionning and condition numbers", page 89
+    //
 
     [lhs, rhs] = argn();
     apifun_checkrhs("condnb_condnum", rhs, 2:5);
-    apifun_checklhs("condnb_condnum", lhs, 0:2);
+    apifun_checklhs("condnb_condnum", lhs, 0:3);
 
     // Get arguments
     __condnb_condnum_f = varargin(1);
@@ -145,27 +151,15 @@ function [c, y] = condnb_condnum(varargin)
     //
     // Compute jacobian
     jac = numderivative(__condnb_condnum_f, x, h, order);
-    normy=mymatrixnorm(y,normflag)
-    normjac=mymatrixnorm(jac,normflag)
-    normx=mymatrixnorm(x,normflag)
+    normy=condnb_matrixnorm(y,normflag)
+    normjac=condnb_matrixnorm(jac,normflag)
+    normx=condnb_matrixnorm(x,normflag)
     // Temporary enable IEEE mode, in order to generate 
-    // NANs when appropriate.
+    // NANs and INFs when appropriate.
     mod=ieee()
     ieee(2)
     c = normx*normjac/normy
     ieee(mod)
-endfunction
-
-function y=mymatrixnorm(A,flag)
-    if (flag==1) then
-        y=max(sum(abs(A),'r'))
-    elseif (flag==%inf) then
-        y= max(sum(abs(A),'c'))
-    elseif (flag==2) then
-        y= max(svd(A))
-    else
-        y= norm(A,flag)
-    end    
 endfunction
 
 function y = condnb_condnum_evalf(__condnb_condnum_f, x)

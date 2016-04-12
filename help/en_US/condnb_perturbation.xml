@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from condnb_perturbation.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="condnb_perturbation" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>condnb_perturbation</refname>
+    <refpurpose>Computes the (relative) perturbation</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   rp = condnb_perturbation(condfunc, x, delta)
+   rp = condnb_perturbation(condfunc, x, delta, normflag)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>condfunc :</term>
+      <listitem><para> a function, the condition number function</para></listitem></varlistentry>
+   <varlistentry><term>x :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, nonzero, the current point</para></listitem></varlistentry>
+   <varlistentry><term>delta :</term>
+      <listitem><para> a nx-by-p matrix of doubles, the increments, column-by-column</para></listitem></varlistentry>
+   <varlistentry><term>normflag :</term>
+      <listitem><para> a double, the norm (default=1). The available values are normflag=1 for the 1-norm, normflag=2 for the Euclidian norm and normflag=%inf for the infinite-norm.</para></listitem></varlistentry>
+   <varlistentry><term>rp :</term>
+      <listitem><para> a 1-by-p matrix of doubles, the relative perturbation</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Computes the relative perturbation of f.
+   </para>
+   <para>
+We assume that x and y=f(x) are nonzero.
+   </para>
+   <para>
+The relative error between <latex>x</latex>
+and <latex>\tilde{x}</latex> is :
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+RE(x,\tilde{x}) = \frac{\|x-\tilde{x}\|}{\|x\|}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+The relative perturbation of the function f to an increment
+in the input is :
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+RP(x,\Delta) = \frac{RE(y,\tilde{y})}{RE(x,\tilde{x})}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+where
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+\tilde{x}=x+\Delta, \quad y=f(x), \quad \tilde{y}=f(\tilde{x}).
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+TODO
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2016 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

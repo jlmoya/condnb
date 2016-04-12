@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from condnb_worstinput.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="condnb_worstinput" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>condnb_worstinput</refname>
+    <refpurpose>Computes the input producing the greatest condition number</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   x = condnb_worstinput(condfunc, bounds)
+   x = condnb_worstinput(condfunc, bounds, nbrestarts)
+   [x, c] = condnb_worstinput(...)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>condfunc :</term>
+      <listitem><para> a function, the condition number function</para></listitem></varlistentry>
+   <varlistentry><term>bounds :</term>
+      <listitem><para> a nx-by-2 matrix of doubles, the bounds of the input. The first column contains the minmimums, the second column contains the maximums.</para></listitem></varlistentry>
+   <varlistentry><term>nbrestarts :</term>
+      <listitem><para> a double, integer value, greater or equal to one, the number of restarts of the algorithm (default = 5)</para></listitem></varlistentry>
+   <varlistentry><term>x :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the input with greatest condition number</para></listitem></varlistentry>
+   <varlistentry><term>c :</term>
+      <listitem><para> a ny-by-1 matrix of doubles, the greatest condition number</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Solves the following optimization problem :
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+x = argmax c(x)
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+where c is the condition number of the function f.
+   </para>
+   <para>
+The condtion function condfunc must have the following
+calling sequence :
+   </para>
+   <para>
+<programlisting>
+c = condfunc(x)
+</programlisting>
+   </para>
+   <para>
+where c is the condition number (a double).
+   </para>
+   <para>
+The algorithm uses a multi-start method, with an initial
+point x0 which is a random vector uniform in the bounds.
+For each x0, the algorithm performs a local search with
+the BFGS method in the optim function.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Search for ill-conditionned data for prod function
+condfunc=condnb_prodcond;
+n=2; // Dimension of the problem
+binf = -1*ones(n,1);
+bsup = 1*ones(n,1);
+bounds=[binf,bsup];
+[xbest,cbest]=condnb_worstinput(condfunc,bounds)
+
+// Search for ill-conditionned data for sin function
+condfunc=condnb_sincond;
+bounds = [-10,10];
+[xbest,cbest]=condnb_worstinput(condfunc,bounds)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2016 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

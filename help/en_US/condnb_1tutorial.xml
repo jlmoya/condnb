@@ -2,7 +2,7 @@
 
 <!--
  * 
- * Copyright (C) 2014 - Michael Baudin
+ * Copyright (C) 2014 - 2016 - Michael Baudin
  * 
  -->
 
@@ -19,7 +19,236 @@
 
   <refnamediv>
     <refname>Tutorial</refname>
+    <refpurpose>A tutorial introduction to condition numbers</refpurpose>
   </refnamediv>
+
+  <refsection>
+    <title>Relative error</title>
+     <para>
+	 Suppose that <latex>x\in R^m</latex> and 
+	 <latex>\tilde{x}\in R^m</latex>. 
+	 Assume that <latex>x</latex> is nonzero. 
+   </para>
+
+   <para>
+Assume that <latex>\|\cdot\|</latex> is a vectorial 
+norm on <latex>R^m</latex>.
+   </para>
+
+   <para>
+The relative error between <latex>x</latex> and 
+<latex>\tilde{x}</latex> is :
+   </para>
+
+   <para>
+<latex>
+\begin{eqnarray}
+RE(x,\tilde{x}) = \frac{\|x-\tilde{x}\|}{\|x\|}
+\end{eqnarray}
+</latex>
+   </para>
+  </refsection>
+
+  <refsection>
+    <title>Relative perturbation</title>
+
+    <para>
+Consider a function <latex>f:R^m\rightarrow R^n</latex>, 
+a point <latex>x\in R^m</latex> and an 
+increment <latex>\Delta\in R^m</latex>. 
+    </para>
+   <para>
+The relative perturbation 
+    </para>
+	
+   <para>
+<latex>
+\begin{eqnarray}
+RP(x,\Delta) = \frac{RE(y,\tilde{y})}{RE(x,\tilde{x})}
+\end{eqnarray}
+</latex>
+   </para>
+	
+    <para>
+where
+    </para>
+	
+   <para>
+<latex>
+\begin{eqnarray}
+\tilde{x}=x+\Delta, \quad y=f(x), \quad \tilde{y}=f(\tilde{x}).
+\end{eqnarray}
+</latex>
+   </para>
+	
+   <para>
+The relative perturbation p measures the relative 
+sensitivity of the output <latex>y</latex> to the 
+<latex>\Delta</latex> perturbation of the input <latex>x</latex>.
+    </para>
+   </refsection>
+
+  <refsection>
+    <title>Condition number (vectorial)</title>
+
+    <para>
+Consider a function <latex>f:R^m\rightarrow R^n</latex> 
+and a point <latex>x\in R^m</latex>. 
+Assume that <latex>f(x)</latex> is nonzero. 
+    </para>
+
+    <para>
+The (relative) condition number is 
+    </para>
+	
+   <para>
+<latex>
+\begin{eqnarray}
+c(x) = \lim_{\delta \rightarrow 0} 
+\sup_{\|\Delta\|\leq \delta} RP(x,\Delta)
+\end{eqnarray}
+</latex>
+   </para>
+
+    <para>
+The condition number involves the limit when the 
+real number <latex>\delta</latex> converges to zero. 
+Within the limit, it involves the supremum of the 
+perturbation over all vector increments 
+<latex>\Delta</latex> with length lower or equal to 
+<latex>\delta</latex>. 
+The supremum may be attained if there exists a 
+vector <latex>\Delta</latex> with length lower or 
+equal to <latex>\delta</latex> associated with the greatest 
+perturbation <latex>p</latex>. 
+    </para>
+		
+    <para>
+Assume that <latex>f\in C^1(R^m)</latex> and denote 
+by <latex>J</latex> its Jacobian matrix. 
+Therefore, it can be shown that :
+    </para>
+	
+   <para>
+<latex>
+\begin{eqnarray}
+c(x) = \frac{\|x\| \|J(x)\|}{\|f(x)\|}
+\end{eqnarray}
+</latex>
+   </para>
+   </refsection>
+
+
+  <refsection>
+    <title>Maximum condition number (vectorial)</title>
+
+    <para>
+Consider a function <latex>f:R^m\rightarrow R^n</latex>.  
+It might happen that the condition number can be bounded 
+by an expression independent of <latex>x</latex>. 
+    </para>
+
+    <para>
+The maximum condition number is 
+    </para>
+	
+   <para>
+<latex>
+\begin{eqnarray}
+c = \sup_{x\in R^m} c(x).
+\end{eqnarray}
+</latex>
+   </para>
+
+  </refsection>
+
+  <refsection>
+    <title>Condition number (scalar)</title>
+
+    <para>
+Consider <latex>f:R\rightarrow R</latex>. 
+Assume that <latex>f\in C^1(R)</latex> and denote 
+by <latex>f'</latex> its first derivative. 
+Therefore, it can be shown that :
+    </para>
+	
+   <para>
+<latex>
+\begin{eqnarray}
+c(x) = \frac{|x f'(x)|}{|f(x)|}
+\end{eqnarray}
+</latex>
+   </para>
+
+   </refsection>
+
+  <refsection>
+    <title>Condition number of scalar functions</title>
+
+    <para>
+In this section, we analyse the condition number of 
+various functions <latex>f:R \rightarrow R</latex>. 
+We denote by <latex>Z</latex> the set of relative 
+integers. 
+Let us introduce :
+    </para>
+
+	<para>
+<latex>
+\begin{eqnarray}
+Z^\star=\{k\in Z / k\neq 0.\}
+\end{eqnarray}
+</latex>
+   </para>
+
+    <para>
+For each function, we give the list of points 
+x for which the associated function has an infinite 
+condition number. 
+In other words, the following is a list of points 
+where the function should evaluated cautiously. 
+    </para>
+   
+   
+    <para>
+<latex>\sqrt{x}</latex> : none (the condition number is 
+constantly low).
+    </para>
+
+    <para>
+<latex>\exp(x)</latex> : the condition number is 
+large when <latex>x>>1</latex>. 
+With doubles, the floating point representation of 
+<latex>\exp(x)</latex> is equal to INF when 
+<latex>x>800</latex>. 
+Given this practical limit, the condition number is 
+less than approximately <latex>10^2</latex>.
+    </para>
+   
+    <para>
+<latex>\log(x)</latex> : near <latex>x=1</latex>.
+    </para>
+   
+    <para>
+<latex>\cos(x)</latex> :
+<latex>x=k\pi/2</latex>,  
+where <latex>k\in Z^\star</latex> is odd.
+Furthermore, the condition is larger when <latex>|x|>>1</latex>. 
+    </para>
+   
+    <para>
+<latex>\sin(x)</latex> : 
+<latex>x=k\pi</latex>, where <latex>k\in Z^\star</latex>.
+Furthermore, the condition is larger when <latex>|x|>>1</latex>. 
+    </para>
+   
+    <para>
+<latex>\tan(x)</latex> : <latex>x=k\pi/2</latex>, 
+where <latex>k\in Z^\star</latex>.
+Furthermore, the condition is larger when <latex>|x|>>1</latex>. 
+    </para>
+   
+   </refsection>
 
   <refsection>
     <title>Condition of Ln(Gamma(x))</title>
@@ -82,10 +311,44 @@ h.children(2).y_location = "left";
 
   </refsection>
 
+   <refsection>
+    <title>Condition number of product</title>
+
+    <para>
+Consider the product of n real numbers x1,...,xn. 
+This function is ill-conditionned if the 
+value of the product is close to zero and 
+the magnitude of x is not close to zero. 
+    </para>
+	
+    <para>
+As an example of this situation, consider the following 
+data x and the corresponding perturbation delta :
+    </para>
+
+	<programlisting role="example"><![CDATA[
+x =[1.e-6;1.]
+delta= [0.;1.e-6]
+   ]]></programlisting>
+
+    <para>
+For this particular x, the condition number of the 
+product function is near 1.e6. 
+Given this perturbation delta, the relative perturbation 
+is close to 1.e11, which is even greater than the 
+condition number. 
+    </para>
+
+    <para>
+    The previous script produces the following plot.
+    </para>
+
+	</refsection>
+
   <refsection>
     <title>Authors</title>
     <simplelist type="vert">
-      <member>Michael Baudin, 2014</member>
+      <member>Copyright (C) 2014 - 2016 - Michael Baudin</member>
     </simplelist>
   </refsection>
 

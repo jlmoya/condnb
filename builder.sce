@@ -1,3 +1,4 @@
+// Copyright (C) 2016 - Michael Baudin
 // Copyright (C) 2008 - INRIA - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
@@ -7,13 +8,6 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-//
-// builder.sce --
-//   Builder for the Assert Scilab Toolbox
-//
-mode(-1);
-lines(0);
-
 function condnbBuildToolbox()
     //setenv("DEBUG_SCILAB_DYNAMIC_LINK","YES")
 
@@ -21,6 +15,18 @@ function condnbBuildToolbox()
     TOOLBOX_TITLE = "Condnb";
 
     toolbox_dir = get_absolute_file_path("builder.sce");
+
+    mode(-1);
+    lines(0);
+    try
+        getversion("scilab");
+    catch
+        error(gettext("Scilab 5.0 or more is required."));  
+    end;
+    // ====================================================================
+    if ~with_module("development_tools") then
+        error(msprintf(gettext("%s module not installed."),"development_tools"));
+    end
 
     tbx_builder_macros(toolbox_dir);
     tbx_builder_help(toolbox_dir);

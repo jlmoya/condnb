@@ -1,6 +1,11 @@
 changelog of the Condition Number Toolbox
 
 condnb (not released yet)
+    * Created new functions 
+      * condnb_perturbation
+      * condnb_worstinput 
+      * condnb_matrixnorm
+      * condnb_matrixnormvector 
     * Created demo to search for ill-conditionned data.
     * Created condnb_prodcond : the condition number of the product.
     * Improved condnb_condnum to manage arbitrary norm.

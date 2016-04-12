@@ -15,9 +15,25 @@
 cwd = get_absolute_file_path("update_help.sce");
 mprintf("Working dir = %s\n",cwd);
 //
-// Generate the help
-mprintf("Updating condnb\n");
+// Main
+mprintf("Updating condnb : main functions\n");
 helpdir = cwd;
+funmat = [
+  "condnb_condnum"
+  "condnb_plotcond"
+  "condnb_worstinput"
+  "condnb_perturbation"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = [];
+modulename = "condnb";
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+
+
+//
+// Scalar functions
+mprintf("Updating condnb : Scalar functions\n");
+helpdir = fullfile(cwd,"1realfuncs");
 funmat = [
   "condnb_asincond"
   "condnb_acoscond"
@@ -27,14 +43,38 @@ funmat = [
   "condnb_erfcond"
   "condnb_erfinvcond"
   "condnb_tancond"
-  "condnb_sumcond"
   "condnb_sqrtcond"
   "condnb_expcond"
   "condnb_logcond"
   "condnb_powcond"
-  "condnb_condnum"
-  "condnb_plotcond"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = [];
+modulename = "condnb";
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+
+
+//
+// Multivariate functions
+mprintf("Updating condnb : Multivariate functions\n");
+helpdir = fullfile(cwd,"3multifuncs");
+funmat = [
+  "condnb_sumcond"
   "condnb_prodcond"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = [];
+modulename = "condnb";
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+
+
+//
+// Norms
+mprintf("Updating condnb : norms\n");
+helpdir = fullfile(cwd,"2norms");
+funmat = [
+  "condnb_matrixnorm"
+  "condnb_matrixnormvector"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

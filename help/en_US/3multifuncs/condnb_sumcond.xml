@@ -2,11 +2,11 @@
 
 <!--
  *
- * This help file was generated from condnb_prodcond.sci using help_from_sci().
+ * This help file was generated from condnb_sumcond.sci using help_from_sci().
  *
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="condnb_prodcond" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="condnb_sumcond" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,15 +16,15 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <refnamediv>
-    <refname>condnb_prodcond</refname>
-    <refpurpose>Computes the condition number of the product function.</refpurpose>
+    <refname>condnb_sumcond</refname>
+    <refpurpose>Computes the condition number of the sum function.</refpurpose>
   </refnamediv>
 
 
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c, y] = condnb_prodcond(x)
+   [c, y, jac] = condnb_sumcond(x)
    
    </synopsis>
 </refsynopsisdiv>
@@ -38,6 +38,8 @@
       <listitem><para> a n-by-m matrix of doubles, the condition number</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
       <listitem><para> a n-by-m, matrix of doubles, the function values</para></listitem></varlistentry>
+   <varlistentry><term>jac :</term>
+      <listitem><para> a 1-by-nx matrix of doubles, the Jacobian of f at point x</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -54,17 +56,7 @@ The condition number is:
    <para>
 <latex>
 \begin{eqnarray}
-c(x) = \frac{\|x\|_1 \|J(x))\|_1}{|x_1 x_2 ... x_n|}
-\end{eqnarray}
-</latex>
-   </para>
-   <para>
-where the i-th component of the Jacobian matrix J(x) is
-   </para>
-   <para>
-<latex>
-\begin{eqnarray}
-J_i(x) = \prod_{\substack{j=1,...,n \\ j\neq i}} x_j
+c(x) = \frac { |x_1|+|x_2|+...+|x_n|}{\left| x_1+x_2+...+x_n\right|}
 \end{eqnarray}
 </latex>
    </para>
@@ -83,14 +75,14 @@ and of very different magnitudes.
 // A badly conditionned sum, with inaccurate result
 xl = 10^(1:15);
 x = [-xl xl+0.1];
-[c, y] = condnb_prodcond(x);
+[c, y] = condnb_sumcond(x);
 expected = 1.5;
 
 // A badly conditionned sum, with accurate result !
 // The bad conditionning does not imply that the result is not accurate.
 xl = 10^(1:15);
 x = [-xl xl];
-[c, y] = condnb_prodcond(x);
+[c, y] = condnb_sumcond(x);
 expected = 0;
 
    ]]></programlisting>
@@ -99,7 +91,7 @@ expected = 0;
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin, DIGITEO, 2010</member>
+   <member>Copyright (C) 2016 - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>
