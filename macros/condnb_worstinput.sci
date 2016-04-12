@@ -26,11 +26,13 @@ function [x, c]=condnb_worstinput(varargin)
     //
     //<latex>
     //\begin{eqnarray}
-    //x = argmax c(x)
+    //x = \textrm{argmax}_{x\in B} \; c(x)
     //\end{eqnarray}
     //</latex>
     //
-    // where c is the condition number of the function f.
+    // where c is the condition number of the function f, 
+    // and B is the interval given by the <literal>bounds</literal> 
+    // variable.
     //
     // The condtion function condfunc must have the following 
     // calling sequence :

@@ -11,28 +11,25 @@
 
 
 // Search for ill-conditionned data for sum function
-condfunc=condnb_sumcond;
 n=2; // Dimension of the problem
 binf = -1*ones(n,1);
 bsup = 1*ones(n,1);
 bounds=[binf,bsup];
-[xbest,cbest]=condnb_worstinput(condfunc,bounds);
+[xbest,cbest]=condnb_worstinput(condnb_sumcond,bounds);
 assert_checkequal(sum(xbest),0);
 assert_checktrue(cbest>1.e13);
 
 // Search for ill-conditionned data for prod function
-condfunc=condnb_prodcond;
 n=2; // Dimension of the problem
 binf = -1*ones(n,1);
 bsup = 1*ones(n,1);
 bounds=[binf,bsup];
-[xbest,cbest]=condnb_worstinput(condfunc,bounds);
+[xbest,cbest]=condnb_worstinput(condnb_prodcond,bounds);
 assert_checkalmostequal(prod(xbest),0,[],1.e-7);
 assert_checktrue(cbest>1.e13);
 
 // Search for ill-conditionned data for sin function
-condfunc=condnb_sincond;
 bounds = [-10,10];
-[xbest,cbest]=condnb_worstinput(condfunc,bounds);
+[xbest,cbest]=condnb_worstinput(condnb_sincond,bounds);
 assert_checkalmostequal(abs(sin(xbest)),0,[],1.e-5);
 assert_checktrue(cbest>1.e9);

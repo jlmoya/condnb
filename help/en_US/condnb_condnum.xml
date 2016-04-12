@@ -24,10 +24,10 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [c, y] = condnb_condnum(f, x)
-   [c, y] = condnb_condnum(f, x, order)
-   [c, y] = condnb_condnum(f, x, order, h)
-   [c, y] = condnb_condnum(f, x, order, h, normflag )
+   [c, y, jac] = condnb_condnum(f, x)
+   [c, y, jac] = condnb_condnum(f, x, order)
+   [c, y, jac] = condnb_condnum(f, x, order, h)
+   [c, y, jac] = condnb_condnum(f, x, order, h, normflag )
    
    </synopsis>
 </refsynopsisdiv>
@@ -38,7 +38,7 @@
    <varlistentry><term>f :</term>
       <listitem><para> a function with header y = f(x)</para></listitem></varlistentry>
    <varlistentry><term>x :</term>
-      <listitem><para> a nx-by-1 vector of doubles, the current point</para></listitem></varlistentry>
+      <listitem><para> a nx-by-1 matrix of doubles, the current point</para></listitem></varlistentry>
    <varlistentry><term>order :</term>
       <listitem><para> a double, integer value, the order (Default order = 2). Available are order = 1, 2, 4. If order == [], then the default order is used.</para></listitem></varlistentry>
    <varlistentry><term>h :</term>
@@ -46,9 +46,11 @@
    <varlistentry><term>normflag :</term>
       <listitem><para> a double, the norm (default=1). The available values are normflag=1 for the 1-norm, normflag=2 for the Euclidian norm and normflag=%inf for the infinite-norm.</para></listitem></varlistentry>
    <varlistentry><term>c :</term>
-      <listitem><para> the relative condition number in 1-norm</para></listitem></varlistentry>
+      <listitem><para> a double, the relative condition number in the given norm</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
-      <listitem><para> the computed value of f at point x</para></listitem></varlistentry>
+      <listitem><para> a ny-by-1 matrix of doubles, the computed value of f at point x</para></listitem></varlistentry>
+   <varlistentry><term>jac :</term>
+      <listitem><para> a ny-by-nx matrix of doubles, the Jacobian of f at point x</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -67,6 +69,9 @@ The relative condition number is :
 c(x) =  \frac{\|x\| \|J(x)\|}{\|f(x)\|}
 \end{eqnarray}
 </latex>
+   </para>
+   <para>
+This is equation 12.6 in Trefethen, Bau.
    </para>
    <para>
 Any optional input argument equal to the empty matrix is replaced
@@ -149,5 +154,10 @@ end
    <member>Copyright (C) 2016 - Michael Baudin</member>
    <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
    </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Numerical Linear Algebra", Loyd N. Trefethen, David Bau, III, SIAM, Lecture 12, "Conditionning and condition numbers", page 89</para>
 </refsection>
 </refentry>
